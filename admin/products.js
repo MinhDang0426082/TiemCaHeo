@@ -1,6 +1,7 @@
 (() => {
   'use strict';
   const form = document.querySelector('#product-form');
+  if (!form || window.location.hostname.endsWith('.github.io')) return;
   const list = document.querySelector('#product-list');
   const message = document.querySelector('#message');
   const preview = document.querySelector('#image-preview');

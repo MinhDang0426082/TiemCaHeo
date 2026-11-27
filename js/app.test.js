@@ -26,8 +26,11 @@ function page(
   fetchProducts = products,
   respond,
   url = 'https://example.test/',
+  recentHistory,
 ) {
   const window = new Window({ url });
+  if (recentHistory !== undefined)
+    window.localStorage.setItem('peachy-recent-orders', recentHistory);
   window.document.body.innerHTML = `<input id="shop-search"><select id="shop-category"><option value=""></option><option value="postcard"></option><option value="stickers"></option></select>
     <button data-shop-category="postcard"></button><button data-shop-category="stickers"></button>
     <form data-shop-filters></form><button data-shop-clear></button><p data-shop-status></p><div data-grid></div><button data-shop-more></button>
@@ -103,10 +106,11 @@ describe('cửa hàng', () => {
         document.querySelector('.demo-orders__item img').getAttribute('src'),
       ).toMatch(/^img\//);
     });
-    expect(fetch).not.toHaveBeenCalledWith(
-      '/api/orders/lookup',
-      expect.anything(),
-    );
+    document.querySelector('[data-account-open]').click();
+    expect(document.querySelector('[data-shop-content] form')).toBeNull();
+    document.querySelector('[data-cart-open]').click();
+    expect(document.querySelector('[data-shop-content] form')).toBeNull();
+    expect(fetch).not.toHaveBeenCalled();
   });
   it('hiện tám sản phẩm, lọc không dấu, xem thêm và xóa bộ lọc', async () => {
     const products = Array.from({ length: 9 }, (_, i) =>
@@ -386,12 +390,7 @@ describe('cửa hàng', () => {
     const recentOrders = JSON.parse(
       window.localStorage.getItem('peachy-recent-orders'),
     );
-    expect(recentOrders).toHaveLength(1);
-    expect(recentOrders[0]).toMatchObject({
-      orderCode: 'DH-ABC12345',
-      buyerPhone: '0987654321',
-      subtotalVnd: 35000,
-    });
+    expect(recentOrders).toEqual(['DH-ABC12345']);
 
     document.querySelector('.cart-success__track-btn').click();
     expect(document.querySelector('#shop-dialog-title').textContent).toBe(
@@ -417,9 +416,42 @@ describe('cửa hàng', () => {
     expect(
       document.querySelector('.lookup-result .order-status-badge').textContent,
     ).toBe('Đã xác nhận');
+    expect(document.querySelector('.lookup-result').textContent).not.toContain(
+      '45 Lê Lợi',
+    );
     expect(
       document.querySelector('.lookup-result .order-refresh-btn'),
     ).not.toBeNull();
+    window.happyDOM.abort();
+  });
+
+  it('xóa thông tin cá nhân từ lịch sử cũ khi tải trang; chọn mã vẫn phải nhập SĐT', () => {
+    const { window, fetch } = page(
+      [],
+      [],
+      undefined,
+      undefined,
+      JSON.stringify([
+        {
+          orderCode: 'DH-ABC12345',
+          buyerPhone: '0987654321',
+          subtotalVnd: 35000,
+        },
+        { orderCode: '0987654321' },
+      ]),
+    );
+    expect(
+      JSON.parse(window.localStorage.getItem('peachy-recent-orders')),
+    ).toEqual(['DH-ABC12345']);
+    const document = window.document;
+    document.querySelector('[data-mobile-orders-open]').click();
+    document.querySelector('.recent-order-chip').click();
+    const form = document.querySelector('.lookup-form');
+    expect(form.elements.orderCode.value).toBe('DH-ABC12345');
+    expect(form.elements.buyerPhone.value).toBe('');
+    expect(fetch.mock.calls.some(([url]) => url === '/api/orders/lookup')).toBe(
+      false,
+    );
     window.happyDOM.abort();
   });
 

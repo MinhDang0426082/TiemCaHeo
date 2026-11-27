@@ -1,4 +1,5 @@
-document.querySelector('#logout').addEventListener('click', async (event) => {
+document.querySelector('#logout')?.addEventListener('click', async (event) => {
+  if (window.location.hostname.endsWith('.github.io')) return;
   const button = event.currentTarget;
   button.disabled = true;
   try {

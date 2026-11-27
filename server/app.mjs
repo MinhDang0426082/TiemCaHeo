@@ -146,17 +146,19 @@ export function createApp({ db, mediaDir, origin, secureCookies = false }) {
   }
 
   function throttle(request, response, next) {
-    const key = `${request.path}:${request.ip}`;
+    const key = `${request.route.path}:${request.ip}`;
     const now = Date.now();
+    // Fixed windows expire in insertion order; never evict an active limit.
+    for (const [address, value] of throttle.attempts) {
+      if (value.until > now) break;
+      throttle.attempts.delete(address);
+    }
     const state = throttle.attempts.get(key);
-    if (state && state.until > now && state.count >= 10)
+    if (state ? state.count >= 10 : throttle.attempts.size >= 10000)
       return response.status(429).json({ error: 'Thử lại sau.' });
-    if (!state || state.until <= now)
+    if (!state)
       throttle.attempts.set(key, { count: 1, until: now + 15 * 60_000 });
     else state.count++;
-    if (throttle.attempts.size > 10000)
-      for (const [address, value] of throttle.attempts)
-        if (value.until <= now) throttle.attempts.delete(address);
     next();
   }
   throttle.attempts = new Map();
@@ -221,7 +223,22 @@ export function createApp({ db, mediaDir, origin, secureCookies = false }) {
           password,
           user?.password_hash ?? DUMMY_PASSWORD_HASH,
         );
-        if (!user || !valid) {
+        // Verification is asynchronous; a password change may have won the race.
+        const token =
+          user &&
+          valid &&
+          db
+            .transaction(() => {
+              const current = db
+                .prepare('SELECT password_hash FROM users WHERE id = ?')
+                .get(user.id);
+              return (
+                current?.password_hash === user.password_hash &&
+                createSession(db, user.id)
+              );
+            })
+            .immediate();
+        if (!token) {
           audit.run(
             user?.id ?? null,
             'auth.login.failed',
@@ -232,7 +249,6 @@ export function createApp({ db, mediaDir, origin, secureCookies = false }) {
             .status(401)
             .json({ error: 'Thông tin đăng nhập không đúng.' });
         }
-        const token = createSession(db, user.id);
         audit.run(user.id, 'auth.login', user.id, Date.now());
         response.cookie(
           COOKIE_NAME,
@@ -652,10 +668,7 @@ export function createApp({ db, mediaDir, origin, secureCookies = false }) {
     total_vnd AS totalVnd, created_at AS createdAt
     FROM orders WHERE user_id = ? ORDER BY created_at DESC, id DESC LIMIT 30`);
   const lookupOrderStmt =
-    db.prepare(`SELECT id, order_code AS orderCode, status,
-    buyer_name AS buyerName, buyer_phone AS buyerPhone, delivery_address AS deliveryAddress,
-    note, subtotal_vnd AS subtotalVnd, shipping_vnd AS shippingVnd,
-    total_vnd AS totalVnd, created_at AS createdAt
+    db.prepare(`SELECT order_code AS orderCode, status, buyer_phone AS buyerPhone
     FROM orders WHERE UPPER(order_code) = ?`);
   const orderLines = db.prepare(`SELECT oi.product_id AS productId,
     oi.product_name AS productName, oi.unit_price_vnd AS unitPriceVnd,
@@ -711,14 +724,6 @@ export function createApp({ db, mediaDir, origin, secureCookies = false }) {
       response.json({
         orderCode: order.orderCode,
         status: order.status,
-        buyerName: order.buyerName,
-        deliveryAddress: order.deliveryAddress,
-        note: order.note,
-        subtotalVnd: order.subtotalVnd,
-        shippingVnd: order.shippingVnd,
-        totalVnd: order.totalVnd,
-        createdAt: order.createdAt,
-        items: mapOrderItems(order.id),
       });
     },
   );
@@ -761,7 +766,15 @@ export function createApp({ db, mediaDir, origin, secureCookies = false }) {
     response.write(
       `event: ready\ndata: ${JSON.stringify({ pendingCount })}\n\n`,
     );
+    const stillAdmin = () => {
+      if (response.writableEnded) return false;
+      if (getSessionUser(db, request.sessionToken)?.role === 'admin')
+        return true;
+      response.end();
+      return false;
+    };
     const onNewOrder = (order) => {
+      if (!stillAdmin()) return;
       const nextPending = pendingOrdersCount.get().count;
       response.write(
         `event: order\ndata: ${JSON.stringify({ order, pendingCount: nextPending })}\n\n`,
@@ -769,7 +782,7 @@ export function createApp({ db, mediaDir, origin, secureCookies = false }) {
     };
     orderEvents.on('order:new', onNewOrder);
     const heartbeat = setInterval(() => {
-      response.write(': ping\n\n');
+      if (stillAdmin()) response.write(': ping\n\n');
     }, 25_000);
     heartbeat.unref?.();
     request.on('close', () => {
@@ -1509,11 +1522,21 @@ export function createApp({ db, mediaDir, origin, secureCookies = false }) {
           .status(400)
           .json({ error: 'Mật khẩu hiện tại không đúng.' });
       const nextHash = await hashPassword(newPassword);
-      db.prepare('UPDATE users SET password_hash = ? WHERE id = ?').run(
-        nextHash,
-        user.id,
-      );
-      audit.run(user.id, 'auth.password.change', user.id, Date.now());
+      const token = db.transaction(() => {
+        if (getSessionUser(db, request.sessionToken)?.role !== 'admin')
+          return null;
+        const changed = db
+          .prepare(
+            'UPDATE users SET password_hash = ? WHERE id = ? AND password_hash = ?',
+          )
+          .run(nextHash, user.id, user.password_hash);
+        if (!changed.changes) return null;
+        db.prepare('DELETE FROM sessions WHERE user_id = ?').run(user.id);
+        audit.run(user.id, 'auth.password.change', user.id, Date.now());
+        return createSession(db, user.id);
+      })();
+      if (!token) return response.status(401).json({ error: 'Cần đăng nhập.' });
+      response.cookie(COOKIE_NAME, token, sessionCookie(token, secureCookies));
       response.json({ ok: true });
     } catch (error) {
       if (error.message === 'Mật khẩu cần từ 12 đến 1024 ký tự.')

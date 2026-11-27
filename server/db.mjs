@@ -1,5 +1,5 @@
 import Database from 'better-sqlite3';
-import { mkdirSync, readFileSync } from 'node:fs';
+import { closeSync, mkdirSync, openSync, readFileSync } from 'node:fs';
 import { dirname } from 'node:path';
 import { runInNewContext } from 'node:vm';
 
@@ -16,10 +16,13 @@ const seedProducts = runInNewContext(
 );
 
 export function openDatabase(filename) {
-  if (filename !== ':memory:')
-    mkdirSync(dirname(filename), { recursive: true });
+  if (filename !== ':memory:') {
+    mkdirSync(dirname(filename), { recursive: true, mode: 0o700 });
+    closeSync(openSync(filename, 'a', 0o600));
+  }
   const db = new Database(filename);
   try {
+    db.pragma('trusted_schema = OFF');
     db.pragma('foreign_keys = ON');
     db.pragma('journal_mode = WAL');
     db.pragma('busy_timeout = 5000');

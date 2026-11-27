@@ -13,6 +13,8 @@ afterEach(async () => {
 it('DB mới chỉ phân loại seed đã khai báo', () => {
   const db = openDatabase(':memory:');
   try {
+    expect(db.pragma('trusted_schema', { simple: true })).toBe(0);
+    expect(db.pragma('foreign_keys', { simple: true })).toBe(1);
     expect(
       db.prepare("SELECT slug FROM products WHERE category = 'postcard'").all(),
     ).toEqual([

@@ -87,14 +87,16 @@ trước khi đăng nhập. Giỏ lưu ID và số lượng trong trình duyệt
 tin đăng nhập hoặc địa chỉ. Nếu trình duyệt chặn lưu trữ, giỏ chỉ tồn tại đến
 khi tải lại trang.
 
-Đăng ký hoặc đăng nhập qua **Tài khoản**. Sau đó nhập họ tên, số điện thoại,
+Khách có thể đặt đơn vãng lai hoặc đăng nhập qua **Tài khoản**. Nhập họ tên, số điện thoại,
 địa chỉ nhận hàng và ghi chú tùy chọn trong giỏ rồi bấm **Gửi đơn**. Giá được
 kiểm tra lại trước khi gửi; nếu sản phẩm/giá thay đổi, khách cần xem lại giỏ.
 Nếu gửi lỗi, giữ nguyên giỏ để thử lại. Khi thành công, trang hiện mã đơn và
 xóa giỏ. **Tạm tính chỉ gồm tiền hàng**; tiệm xác nhận khả năng cung cấp và phí
 giao sau. Admin xem chi tiết và cập nhật trạng thái trong `/admin/`.
 
-Không có cổng thanh toán, giữ kho, phí giao tự động hoặc lịch sử đơn của khách.
+Tra cứu bằng mã đơn và số điện thoại đặt hàng chỉ hiển thị mã và trạng thái đơn.
+Trình duyệt nhớ tối đa năm mã đơn gần đây. Khi chọn mã đã lưu, khách cần nhập lại số điện thoại.
+Khách đăng nhập có thể xem chi tiết đơn của tài khoản. Không có cổng thanh toán hoặc giữ kho.
 
 ---
 

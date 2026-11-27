@@ -1300,6 +1300,14 @@
     initWashiTilt();
     initLoader();
 
+    if (window.location.hostname.endsWith('.github.io')) {
+      var previewGrid = document.querySelector('[data-grid]');
+      if (previewGrid)
+        previewGrid.textContent =
+          'Danh mục trực tuyến không có trong bản xem trước.';
+      return;
+    }
+
     // Tải danh mục động và 3 ảnh Hero song song (không chặn hiển thị)
     fetch('/api/categories')
       .then(function (response) {

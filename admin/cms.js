@@ -1,5 +1,6 @@
 (() => {
   'use strict';
+  const demo = window.location.hostname.endsWith('.github.io');
   const categoryList = document.querySelector('#category-list');
   const categoryCount = document.querySelector('#category-count');
   const categoryMessage = document.querySelector('#category-message');
@@ -8,7 +9,7 @@
   const heroControls = document.querySelector('#hero-controls');
   const heroMessage = document.querySelector('#hero-message');
   const heroSaveBtn = document.querySelector('#hero-save');
-  if (!categoryList || !heroStage) return;
+  if (!categoryList || (!heroStage && !demo)) return;
 
   const MAX_FAQ = 10;
   const DEFAULT_ABOUT_IMAGE = '/img/logo-tiem-ca-heo.png';
@@ -53,17 +54,23 @@
       const input = document.createElement('input');
       input.type = 'text';
       input.value = cat.name;
+      input.hidden = true;
+      const label = document.createElement('strong');
+      label.textContent = cat.name;
       input.maxLength = 80;
       input.setAttribute('aria-label', `Tên danh mục ${cat.name}`);
 
-      const meta = document.createElement('span');
-      meta.className = 'admin-category-meta';
-      meta.textContent = `${cat.productCount || 0} SP · ${cat.slug}`;
-
       const saveBtn = document.createElement('button');
       saveBtn.type = 'button';
-      saveBtn.textContent = 'Lưu tên';
+      saveBtn.textContent = 'Sửa';
       saveBtn.addEventListener('click', async () => {
+        if (input.hidden) {
+          label.hidden = true;
+          input.hidden = false;
+          saveBtn.textContent = 'Lưu';
+          input.focus();
+          return;
+        }
         const nextName = input.value.trim();
         if (!nextName) {
           categoryMessage.textContent = 'Tên danh mục không được để trống.';
@@ -71,11 +78,13 @@
         }
         saveBtn.disabled = true;
         try {
-          await api(`/api/admin/categories/${encodeURIComponent(cat.slug)}`, {
-            method: 'PATCH',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ name: nextName }),
-          });
+          if (demo) cat.name = nextName;
+          else
+            await api(`/api/admin/categories/${encodeURIComponent(cat.slug)}`, {
+              method: 'PATCH',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ name: nextName }),
+            });
           await loadCategories();
           categoryMessage.textContent = `Đã cập nhật danh mục "${nextName}".`;
         } catch (error) {
@@ -94,6 +103,7 @@
 
       const upBtn = document.createElement('button');
       upBtn.type = 'button';
+      upBtn.className = 'category-move';
       upBtn.textContent = '↑';
       upBtn.disabled = index === 0;
       upBtn.setAttribute('aria-label', `Đưa ${cat.name} lên trên`);
@@ -101,6 +111,7 @@
 
       const downBtn = document.createElement('button');
       downBtn.type = 'button';
+      downBtn.className = 'category-move';
       downBtn.textContent = '↓';
       downBtn.disabled = index === categories.length - 1;
       downBtn.setAttribute('aria-label', `Đưa ${cat.name} xuống dưới`);
@@ -108,7 +119,7 @@
 
       const deleteBtn = document.createElement('button');
       deleteBtn.type = 'button';
-      deleteBtn.textContent = 'Xóa';
+      deleteBtn.textContent = 'Gỡ';
       deleteBtn.setAttribute('aria-label', `Xóa danh mục ${cat.name}`);
       deleteBtn.addEventListener('click', async () => {
         const hasProducts = (cat.productCount || 0) > 0;
@@ -116,6 +127,11 @@
           ? `Danh mục "${cat.name}" đang có ${cat.productCount} sản phẩm. Xóa sẽ chuyển các sản phẩm này về "Chưa phân loại". Tiếp tục?`
           : `Xóa danh mục "${cat.name}"?`;
         if (!window.confirm(promptText)) return;
+        if (demo) {
+          categories.splice(index, 1);
+          renderCategories();
+          return;
+        }
         try {
           await api(
             `/api/admin/categories/${encodeURIComponent(cat.slug)}${hasProducts ? '?force=1' : ''}`,
@@ -141,9 +157,11 @@
 
       const controls = document.createElement('div');
       controls.className = 'admin-category-actions';
-      controls.append(saveBtn, upBtn, downBtn, deleteBtn);
+      controls.append(saveBtn);
+      if (!demo) controls.append(upBtn, downBtn);
+      controls.append(deleteBtn);
 
-      row.append(input, meta, controls);
+      row.append(label, input, controls);
       categoryList.appendChild(row);
     });
   }
@@ -169,11 +187,17 @@
   }
 
   async function loadCategories() {
-    categories = await api('/api/admin/categories');
+    if (!demo) categories = await api('/api/admin/categories');
     renderCategories();
-    broadcastCategories();
+    if (!demo) broadcastCategories();
   }
 
+  const toggle = document.querySelector('#category-add-toggle');
+  toggle?.addEventListener('click', () => {
+    categoryAddForm.hidden = !categoryAddForm.hidden;
+    toggle.setAttribute('aria-expanded', String(!categoryAddForm.hidden));
+    if (!categoryAddForm.hidden) categoryAddForm.elements.name.focus();
+  });
   categoryAddForm?.addEventListener('submit', async (event) => {
     event.preventDefault();
     const input = categoryAddForm.elements.name;
@@ -182,20 +206,33 @@
     const submit = categoryAddForm.querySelector('[type="submit"]');
     submit.disabled = true;
     try {
-      await api('/api/admin/categories', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ name }),
-      });
+      if (demo) categories.push({ name });
+      else
+        await api('/api/admin/categories', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ name }),
+        });
       input.value = '';
       await loadCategories();
       categoryMessage.textContent = `Đã thêm danh mục "${name}".`;
+      categoryAddForm.hidden = true;
+      toggle.setAttribute('aria-expanded', 'false');
+      toggle.focus();
     } catch (error) {
       categoryMessage.textContent = error.message;
     } finally {
       submit.disabled = false;
     }
   });
+
+  if (demo) {
+    categories = ['Postcard', 'Lót ly', 'Stickers', 'Phụ kiện'].map((name) => ({
+      name,
+    }));
+    renderCategories();
+    return;
+  }
 
   // Quản lý 3 ảnh nổi bật Hero
   const slotLabels = {

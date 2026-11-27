@@ -2,6 +2,7 @@
   'use strict';
 
   var products = [];
+  var preview = window.location.hostname.endsWith('.github.io');
   var cardFor;
   var cart = new Map();
   var visible = 8;
@@ -176,38 +177,39 @@
 
   function loadRecentOrders() {
     try {
-      var raw = JSON.parse(localStorage.getItem(RECENT_ORDERS_KEY) || '[]');
-      if (!Array.isArray(raw)) return [];
-      return raw
-        .filter(function (entry) {
-          return (
-            entry &&
-            typeof entry === 'object' &&
-            typeof entry.orderCode === 'string' &&
-            entry.orderCode.trim() !== '' &&
-            typeof entry.buyerPhone === 'string'
-          );
-        })
-        .slice(0, 5);
+      var stored = localStorage.getItem(RECENT_ORDERS_KEY);
+      if (stored === null) return [];
+      var raw = JSON.parse(stored);
+      var codes = [];
+      if (Array.isArray(raw)) {
+        raw.forEach(function (entry) {
+          var code = typeof entry === 'string' ? entry : entry?.orderCode;
+          if (typeof code !== 'string' || !/^DH-[A-F0-9]{8}$/i.test(code))
+            return;
+          code = code.toUpperCase();
+          if (codes.length < 5 && !codes.includes(code)) codes.push(code);
+        });
+      }
+      var clean = JSON.stringify(codes);
+      if (stored !== clean) localStorage.setItem(RECENT_ORDERS_KEY, clean);
+      return codes;
     } catch {
+      try {
+        localStorage.removeItem(RECENT_ORDERS_KEY);
+      } catch {
+        /* Storage may be blocked. */
+      }
       return [];
     }
   }
-  function saveRecentOrder(entry) {
-    if (!entry || !entry.orderCode) return;
+  loadRecentOrders(); // Scrub legacy records even if tracking is never opened.
+  function saveRecentOrder(code) {
+    if (typeof code !== 'string' || !/^DH-[A-F0-9]{8}$/.test(code)) return;
     try {
-      var code = String(entry.orderCode).trim();
       var list = loadRecentOrders().filter(function (item) {
-        return (
-          String(item.orderCode).trim().toUpperCase() !== code.toUpperCase()
-        );
+        return item !== code;
       });
-      list.unshift({
-        orderCode: code,
-        buyerPhone: String(entry.buyerPhone || '').trim(),
-        subtotalVnd: Number(entry.subtotalVnd) || 0,
-        createdAt: Number(entry.createdAt) || Date.now(),
-      });
+      list.unshift(code);
       localStorage.setItem(RECENT_ORDERS_KEY, JSON.stringify(list.slice(0, 5)));
     } catch {
       // Bỏ qua khi bộ nhớ trình duyệt bị chặn.
@@ -232,6 +234,7 @@
   }
 
   async function request(url, options) {
+    if (preview) throw new Error('API không khả dụng trong bản xem trước.');
     var response = await fetch(
       url,
       Object.assign({ credentials: 'same-origin' }, options),
@@ -366,8 +369,14 @@
   function show(view, options) {
     message.textContent = '';
     if (view === 'cart') renderCart();
+    else if (view === 'track' && preview) renderMobileDemoTrack();
     else if (view === 'track') renderTrackOrder(options);
-    else renderAccount();
+    else if (preview) {
+      title.textContent = 'Tài khoản';
+      content.replaceChildren(
+        node('p', 'Bản xem trước không hỗ trợ đăng nhập hoặc đăng ký.'),
+      );
+    } else renderAccount();
     if (!dialog.open) dialog.showModal();
   }
   function updateCartItemQty(id, next, productName) {
@@ -550,7 +559,9 @@
       );
       return;
     }
-    renderOrderForm();
+    if (preview)
+      content.appendChild(node('p', 'Bản xem trước không nhận đơn hàng.'));
+    else renderOrderForm();
   }
   function renderOrderForm() {
     if (user) {
@@ -668,12 +679,7 @@
         var submittedNote = String(formData.note || '').trim();
         var orderTimestamp = Number(result.createdAt) || Date.now();
 
-        saveRecentOrder({
-          orderCode: result.orderCode,
-          buyerPhone: submittedPhone,
-          subtotalVnd: result.subtotalVnd,
-          createdAt: orderTimestamp,
-        });
+        saveRecentOrder(result.orderCode);
 
         cart.clear();
         pendingKey = null;
@@ -820,7 +826,7 @@
       }
     );
   }
-  function buildOrderCard(order, showProgress) {
+  function buildOrderCard(order, showProgress, statusOnly) {
     var meta = orderStatusMeta(order.status);
     var card = node('article');
     card.className = 'order-card';
@@ -834,7 +840,7 @@
     head.append(codeEl, badge);
     card.appendChild(head);
 
-    var dateText = formatOrderDate(order.createdAt);
+    var dateText = !statusOnly && formatOrderDate(order.createdAt);
     if (dateText) {
       var dateEl = node('p', 'Đặt lúc: ' + dateText);
       dateEl.className = 'order-card__meta';
@@ -861,6 +867,7 @@
       }
     }
 
+    if (statusOnly) return card;
     if (order.buyerName) {
       var buyerEl = node('p', 'Người nhận: ' + order.buyerName);
       buyerEl.className = 'order-card__meta';
@@ -987,7 +994,7 @@
         });
         if (currentToken !== lookupToken) return;
         lookupMsg.textContent = '';
-        lookupResult.replaceChildren(buildOrderCard(found, true));
+        lookupResult.replaceChildren(buildOrderCard(found, true, true));
         lookupResult.appendChild(
           button(
             'Làm mới trạng thái',
@@ -1014,15 +1021,18 @@
       recentBox.appendChild(recentLabel);
       var chipsWrap = node('div');
       chipsWrap.className = 'recent-orders__list';
-      recentOrders.forEach(function (entry) {
+      recentOrders.forEach(function (code) {
         chipsWrap.appendChild(
           button(
-            entry.orderCode,
+            code,
             function () {
-              if (orderCodeInput) orderCodeInput.value = entry.orderCode || '';
-              if (buyerPhoneInput)
-                buyerPhoneInput.value = entry.buyerPhone || '';
-              runLookup(entry.orderCode, entry.buyerPhone);
+              ++lookupToken;
+              lookupResult.replaceChildren();
+              lookupMsg.textContent = '';
+              submitBtn.disabled = false;
+              orderCodeInput.value = code;
+              buyerPhoneInput.value = '';
+              buyerPhoneInput.focus();
             },
             'recent-order-chip',
           ),
@@ -1399,13 +1409,7 @@
     .querySelectorAll('[data-mobile-orders-open]')
     .forEach(function (item) {
       item.addEventListener('click', function () {
-        if (window.location.hostname.endsWith('.github.io')) {
-          message.textContent = '';
-          renderMobileDemoTrack();
-          if (!dialog.open) dialog.showModal();
-        } else {
-          show('track');
-        }
+        show('track');
       });
     });
   document
@@ -1461,5 +1465,5 @@
       }
     }
   }
-  initSession();
+  if (!preview) initSession();
 })();

@@ -907,6 +907,28 @@
 }
 
 /* Quản lý danh mục */
+#categories-section .admin-list-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+#category-add-form[hidden],
+.admin-category-row [hidden] {
+  display: none;
+}
+#category-list .admin-category-row {
+  grid-template-columns: minmax(0, 1fr) auto;
+}
+#category-list strong {
+  overflow-wrap: anywhere;
+}
+@media (max-width: 720px) {
+  .admin-category-actions .category-move {
+    display: none;
+  }
+}
 .admin-category-list {
   display: grid;
   gap: 10px;

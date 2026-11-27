@@ -1,6 +1,7 @@
 (() => {
   'use strict';
   const list = document.querySelector('#order-list');
+  if (!list || window.location.hostname.endsWith('.github.io')) return;
   const detail = document.querySelector('#order-detail');
   const content = document.querySelector('#order-detail-content');
   const actions = document.querySelector('#order-actions');

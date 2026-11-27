@@ -9,7 +9,8 @@
     <link rel="stylesheet" href="./admin.css" />
   </head>
   <body class="admin-page">
-    <aside class="admin-sidebar" aria-label="Điều hướng quản trị">
+    <noscript>Vui lòng bật JavaScript để sử dụng trang quản trị.</noscript>
+    <aside class="admin-sidebar" aria-label="Điều hướng quản trị" inert>
       <a class="admin-brand" href="../" target="_blank" rel="noopener"
         >Tiệm Cá Heo ✨</a
       >
@@ -63,7 +64,7 @@
       aria-live="polite"
       aria-atomic="true"
     ></div>
-    <main class="admin-panel">
+    <main class="admin-panel" inert>
       <header class="admin-topbar">
         <div class="admin-mobile-brand">
           <a href="../">Tiệm Cá Heo ✨</a>
@@ -291,15 +292,18 @@
           >
             <div class="admin-list-heading">
               <h2 id="categories-heading">Quản lý Danh mục</h2>
-              <span id="category-count"></span>
+              <button
+                type="button"
+                id="category-add-toggle"
+                aria-expanded="false"
+                aria-controls="category-add-form"
+              >
+                Thêm danh mục +
+              </button>
             </div>
-            <p class="admin-hint">
-              Sửa tên trực tiếp trong ô rồi bấm Lưu, dùng mũi tên để đổi thứ tự
-              hiển thị ngoài trang khách.
-            </p>
             <p id="category-message" role="status" aria-live="polite"></p>
             <div id="category-list" class="admin-category-list">Đang tải…</div>
-            <form id="category-add-form" class="admin-category-add">
+            <form id="category-add-form" class="admin-category-add" hidden>
               <label class="sr-only" for="new-category-name"
                 >Tên danh mục mới</label
               >
@@ -1014,6 +1018,7 @@
         </button>
       </div>
     </main>
+    <script src="./login.js"></script>
     <script src="../js/art.js"></script>
     <script src="./products.js"></script>
     <script src="./cms.js"></script>

@@ -24,6 +24,44 @@ const sample = {
 };
 
 describe('quản trị danh mục', () => {
+  it.each(['login.html', 'index.html'])(
+    'Pages: %s không nhận thông tin đăng nhập hoặc gọi API',
+    (page) => {
+      const window = new Window({
+        url: `https://tiem.github.io/peachy/admin/${page}`,
+      });
+      const html = readFileSync(resolve(root, 'admin', page), 'utf8');
+      const document = window.document;
+      document.body.innerHTML = html.match(/<body[^>]*>([\s\S]*?)<\/body>/)[1];
+      expect(
+        document.querySelector('input[type=password]').closest('[inert]'),
+      ).not.toBeNull();
+      const fetch = vi.fn();
+      const context = createContext({ window, document, fetch });
+      for (const script of document.querySelectorAll('script[src]')) {
+        runInContext(
+          readFileSync(
+            resolve(root, 'admin', script.getAttribute('src')),
+            'utf8',
+          ),
+          context,
+        );
+      }
+      expect(document.querySelector('input[type=password]')).toBeNull();
+      if (page === 'index.html') {
+        expect(document.querySelector('#category-list').textContent).toContain(
+          'Postcard',
+        );
+        document.querySelector('#category-add-toggle').click();
+        expect(document.querySelector('#category-add-form').hidden).toBe(false);
+      }
+      expect(document.querySelector('main a').href).toBe(
+        'https://tiem.github.io/peachy/',
+      );
+      expect(fetch).not.toHaveBeenCalled();
+      window.happyDOM.abort();
+    },
+  );
   it('hiển thị tên như text, giữ form khi lưu lỗi, xác nhận trước khi xóa', async () => {
     const window = new Window({ url: 'http://localhost:3000/admin/' });
     const html = readFileSync(resolve(root, 'admin/index.html'), 'utf8');

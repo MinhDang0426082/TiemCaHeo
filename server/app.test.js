@@ -43,6 +43,26 @@ async function login(email = 'admin@example.test') {
 }
 
 describe('migration và phân quyền', () => {
+  it('rotates all admin sessions on password change', async () => {
+    const current = await login();
+    const other = await login();
+    const changed = await request(app)
+      .post('/api/admin/password')
+      .set('Origin', origin)
+      .set('Cookie', current)
+      .send({
+        currentPassword: password,
+        newPassword: 'replacement-password-123',
+      })
+      .expect(200);
+    for (const cookie of [current, other])
+      await request(app).get('/api/admin/me').set('Cookie', cookie).expect(401);
+    await request(app)
+      .get('/api/admin/me')
+      .set('Cookie', changed.headers['set-cookie'][0].split(';')[0])
+      .expect(200);
+  });
+
   it('tạo schema và không chạy migration lặp lại', () => {
     expect(
       db.prepare('SELECT MAX(version) AS version FROM schema_migrations').get()
@@ -84,7 +104,7 @@ describe('migration và phân quyền', () => {
     const admin = await login();
     const page = await request(app).get('/admin/').set('Cookie', admin);
     expect(page.status).toBe(200);
-    expect(page.text).toContain('Quản trị sản phẩm</h1>');
+    expect(page.text).toContain('Quản lí shop</h1>');
     expect(
       (await request(app).get('/api/admin/me').set('Cookie', admin)).body.role,
     ).toBe('admin');
@@ -272,6 +292,35 @@ describe('gửi đơn hàng', () => {
     const call = request(app).post('/api/orders').set('Origin', source);
     return (cookie ? call.set('Cookie', cookie) : call).send(body);
   };
+
+  it('closes a revoked order stream before sending another order', async () => {
+    const cookie = await login();
+    const server = app.listen(0, '127.0.0.1');
+    try {
+      await new Promise((resolve) => server.once('listening', resolve));
+      const stream = await fetch(
+        `http://127.0.0.1:${server.address().port}/api/admin/orders/stream`,
+        {
+          headers: { Cookie: cookie },
+          signal: AbortSignal.timeout(3000),
+        },
+      );
+      const reader = stream.body.getReader();
+      expect(new TextDecoder().decode((await reader.read()).value)).toContain(
+        'event: ready',
+      );
+      await request(app)
+        .post('/api/auth/logout')
+        .set('Origin', origin)
+        .set('Cookie', cookie)
+        .expect(204);
+      await submit(null, order()).expect(201);
+      expect((await reader.read()).done).toBe(true);
+    } finally {
+      server.closeAllConnections();
+      await new Promise((resolve) => server.close(resolve));
+    }
+  });
 
   it('cho phép cả khách vãng lai lẫn đã đăng nhập đặt hàng, kiểm tra origin và idempotency', async () => {
     const body = order();
@@ -1043,7 +1092,10 @@ describe('CMS: auto-slug, đa ảnh 1-3, danh mục động & ảnh Hero', () =>
         buyerPhone: '0396383900',
       });
     expect(lookupOk.status).toBe(200);
-    expect(lookupOk.body.buyerName).toBe('Khách Tra Cứu');
+    expect(lookupOk.body).toEqual({
+      orderCode: orderRes.body.orderCode,
+      status: 'PENDING_CONFIRMATION',
+    });
     const lookupWrong = await request(app)
       .post('/api/orders/lookup')
       .set('Origin', origin)
