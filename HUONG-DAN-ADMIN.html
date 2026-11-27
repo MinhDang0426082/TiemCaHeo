@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Hướng dẫn quản trị Tiệm Cá Heo</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+  /* Tài liệu thao tác: một cột đọc, lệnh đặt trong khung riêng. */
+  :root {
+    --bg: #fff0f5;
+    --surface: #fffdfe;
+    --ink: #1f2a55;
+    --muted: #3d4568;
+    --accent: #bd2545;
+    --line: #dfcbd4;
+    --display: Georgia, 'Times New Roman', serif;
+    --body: 'Segoe UI', Arial, sans-serif;
+    --code: Consolas, 'Courier New', monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #171b2d; --surface: #222943; --ink: #f6e9f0;
+      --muted: #d8c8d6; --accent: #ff9eb2; --line: #4a526c;
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #171b2d; --surface: #222943; --ink: #f6e9f0;
+    --muted: #d8c8d6; --accent: #ff9eb2; --line: #4a526c;
+    color-scheme: dark;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding-block: 2rem 4rem;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+    background: var(--bg);
+    color: var(--ink);
+    font: 1rem/1.65 var(--body);
+  }
+  main { max-width: 760px; margin-inline: auto; min-width: 0; }
+  h1, h2 { font-family: var(--display); line-height: 1.2; text-wrap: balance; }
+  h1 { font-size: clamp(2rem, 5vw, 3rem); margin: .35rem 0 1rem; }
+  h2 { font-size: 1.5rem; margin: 2rem 0 .6rem; }
+  p, li { max-width: 68ch; }
+  .eyebrow { color: var(--accent); text-transform: uppercase; letter-spacing: .12em; font-size: .75rem; font-weight: 700; }
+  .intro { font-size: 1.1rem; color: var(--muted); }
+  .note { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 1rem 1.25rem; }
+  .command { overflow-x: auto; max-width: 100%; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: .8rem 1rem; }
+  pre { margin: 0; font: .9rem/1.6 var(--code); white-space: pre; }
+  code { font-family: var(--code); overflow-wrap: anywhere; }
+  a { color: var(--accent); }
+  a:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+  ol, ul { padding-left: 1.5rem; }
+  li + li { margin-top: .5rem; }
+  hr { border: 0; border-top: 1px solid var(--line); margin-top: 2rem; }
+</style>
+</head>
+<body>
+<main>
+  <p class="eyebrow">Thiết lập tại máy cá nhân</p>
+  <h1>Hướng dẫn quản trị Tiệm Cá Heo</h1>
+  <p class="intro">Tạo tài khoản admin đầu tiên, chạy máy chủ localhost và mở trang quản trị. Các lệnh dưới đây chạy trong PowerShell, tại thư mục gốc dự án.</p>
+
+  <h2>1. Chuẩn bị</h2>
+  <p>Cài Node.js 22 trở lên và npm. Mở PowerShell, chuyển vào thư mục dự án rồi cài đúng phiên bản thư viện trong lockfile:</p>
+  <div class="command"><pre>cd "C:\Users\Lecoo\Downloads\TIEM CA HEO\peachy-post-main"
+node --version
+npm ci</pre></div>
+  <p>Nếu đã có tệp <code>.env</code>, <strong>sửa tệp hiện có, không ghi đè</strong>. Nếu chưa có, tạo <code>.env</code> ở thư mục gốc. Tệp này được <code>.gitignore</code> loại khỏi Git.</p>
+  <div class="command"><pre>APP_ORIGIN=http://localhost:3000
+PORT=3000
+HOST=127.0.0.1
+DB_PATH=data/store.sqlite
+MEDIA_DIR=data/media
+ADMIN_EMAIL=owner@example.invalid
+ADMIN_PASSWORD=&lt;mật khẩu mạnh do bạn tự đặt, từ 12 đến 1024 ký tự&gt;</pre></div>
+  <p>Thay <code>ADMIN_EMAIL</code> bằng email của bạn và <code>ADMIN_PASSWORD</code> bằng mật khẩu thật; không giữ nguyên giá trị minh họa, không thêm dấu <code>&lt; &gt;</code>. Không gửi hoặc commit mật khẩu. <code>APP_ORIGIN</code> phải khớp đúng địa chỉ và cổng mở trong trình duyệt.</p>
+
+  <h2>2. Tạo admin đầu tiên</h2>
+  <div class="command"><pre>npm run admin:init</pre></div>
+  <p>Thông báo thành công: <code>Đã tạo tài khoản quản trị đầu tiên.</code> Sau đó xóa <strong>dòng <code>ADMIN_PASSWORD</code></strong> khỏi <code>.env</code>. Tài khoản vẫn dùng mật khẩu vừa tạo; máy chủ chỉ lưu bản băm trong SQLite. Có thể xóa cả <code>ADMIN_EMAIL</code> sau khi khởi tạo.</p>
+  <aside class="note"><strong>Chỉ chạy một lần cho mỗi cơ sở dữ liệu.</strong> Nếu đã có admin, lệnh sẽ báo <code>Đã có tài khoản quản trị. Không tự tạo tài khoản thứ hai.</code> Đừng xóa database để chạy lại nếu đang có dữ liệu sản phẩm. Giữ nguyên <code>DB_PATH</code> giữa lệnh khởi tạo và lệnh chạy máy chủ.</aside>
+
+  <h2>3. Chạy localhost</h2>
+  <div class="command"><pre>npm start</pre></div>
+  <p>Giữ cửa sổ PowerShell này mở. Trong trình duyệt, truy cập <code>http://localhost:3000/admin/login</code>, nhập email và mật khẩu đã tạo. Sau khi đăng nhập, trang quản trị ở <code>http://localhost:3000/admin/</code>; trang bán hàng ở <code>http://localhost:3000/</code>. Nhấn <code>Ctrl+C</code> trong PowerShell để dừng máy chủ.</p>
+
+  <hr>
+  <h2>Nếu không truy cập được</h2>
+  <ul>
+    <li><strong>Thiếu <code>.env</code>:</strong> <code>npm start</code> và <code>npm run admin:init</code> đều dùng <code>node --env-file=.env</code>. Kiểm tra tệp nằm đúng thư mục gốc.</li>
+    <li><strong>Không mở được trang:</strong> kiểm tra máy chủ còn chạy, <code>PORT=3000</code>, <code>APP_ORIGIN=http://localhost:3000</code>. Nếu đổi cổng, sửa cả hai giá trị và URL truy cập.</li>
+    <li><strong>Đăng nhập báo sai:</strong> dùng đúng email/mật khẩu khi chạy <code>admin:init</code>. API giới hạn số lần thử đăng nhập theo IP; đừng thử liên tục.</li>
+    <li><strong>Vào <code>/admin/</code> bị chuyển về đăng nhập:</strong> phiên đăng nhập chưa tồn tại hoặc đã hết hạn. Tài khoản thường không có quyền quản trị.</li>
+  </ul>
+  <p class="note"><strong>Giới hạn hiện tại:</strong> Admin quản lý sản phẩm và một ảnh chính; trang chưa có giỏ hàng hay thanh toán. HTTP trên localhost chỉ dành cho phát triển. Trước khi dùng dữ liệu thật trên Internet, cần HTTPS và phương án sao lưu database cùng thư mục media.</p>
+</main>
+</body>
+</html>

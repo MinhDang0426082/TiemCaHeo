@@ -1,59 +1,56 @@
 // ============================================================
-//  PEACHY POST — SỬA SẢN PHẨM Ở ĐÂY
+//  PEACHY POST — DỮ LIỆU GỐC ĐỂ SEED MỘT LẦN
 //
-//  Thêm / bớt 1 postcard = thêm / bớt 1 object trong mảng này.
-//
-//  link : dán link mua của postcard đó vào đây (Shopee, Instagram,
-//         Etsy, Google Form... đều được).
-//         Để '' nếu chưa có — nút Mua sẽ tự tắt thay vì dẫn tới
-//         link chết.
-//
-//  art  : phải khớp một key trong js/art.js
-//         (strawberryCake, readingCat, blueCat, flowerJug,
-//          sleepySun, loveFrog)
-//
-//  price: giá hiển thị. Đây là giá tạm — sửa theo giá thật của mày.
+//  Danh mục thật nằm trong SQLite và được quản lý tại /admin/.
+//  Thay đổi mảng này không sửa sản phẩm đã nhập vào DB.
 // ============================================================
 
+// Globals dùng xuyên classic scripts theo thứ tự trong index.html.
+// oxlint-disable-next-line no-unused-vars
 const PRODUCTS = [
   {
     id: 'thiep-cap-doi-noel',
+    category: 'postcard',
     nameVi: 'Thiệp Cặp Đôi Giáng Sinh',
     nameEn: 'All I Want For Christmas',
     price: '35.000₫',
     taglineVi: "All I want for Christmas, it's uuu.",
     descVi:
       'Thiệp Giáng sinh cặp đôi cài sừng tuần lộc ấm áp, họa tiết caro đỏ. Kích thước 10 × 15 cm, in trên giấy mỹ thuật cao cấp, mặt sau in logo Tiệm Cá Heooo kèm chỗ trống viết lời chúc.',
-    descEn: 'Cute Christmas couple postcard with reindeer antlers. 10x15cm, blank back for heartfelt messages.',
+    descEn:
+      'Cute Christmas couple postcard with reindeer antlers. 10x15cm, blank back for heartfelt messages.',
     specs: [
       'Khổ thiệp · 10 × 15 cm',
       'Giấy mỹ thuật dày dặn 300gsm',
       'In 4 màu sắc nét, mặt sau có logo Tiệm Cá Heooo',
-      'Kèm bao đựng và chỗ viết lời chúc riêng'
+      'Kèm bao đựng và chỗ viết lời chúc riêng',
     ],
     link: '',
-    art: 'xmasCouple'
+    art: 'xmasCouple',
   },
   {
     id: 'thiep-cun-xmas',
+    category: 'postcard',
     nameVi: 'Thiệp Cún Giáng Sinh An Lành',
     nameEn: 'Peaceful Christmas Puppy',
     price: '35.000₫',
     taglineVi: 'Xmas, mong ít mệt.',
     descVi:
       'Chú cún đội mũ Noel nằm trong hộp quà cùng cây thông và vòng nguyệt quế trên nền xanh tuyết rơi. Lời chúc Giáng sinh an lành, bình yên và bớt âu lo.',
-    descEn: 'Cozy brown puppy in a Christmas gift box with tree and wreath. 10x15cm.',
+    descEn:
+      'Cozy brown puppy in a Christmas gift box with tree and wreath. 10x15cm.',
     specs: [
       'Khổ thiệp · 10 × 15 cm',
       'Giấy mỹ thuật dày dặn 300gsm',
       'In 4 màu sắc nét, mặt sau có logo Tiệm Cá Heooo',
-      'Kèm bao đựng và chỗ viết lời chúc riêng'
+      'Kèm bao đựng và chỗ viết lời chúc riêng',
     ],
     link: '',
-    art: 'xmasDog'
+    art: 'xmasDog',
   },
   {
     id: 'thiep-anh-em-cot-cheo',
+    category: 'postcard',
     nameVi: 'Thiệp Cụng Ly Giáng Sinh',
     nameEn: 'Merry Christmas Cheers',
     price: '35.000₫',
@@ -65,10 +62,10 @@ const PRODUCTS = [
       'Khổ thiệp · 10 × 15 cm',
       'Giấy mỹ thuật dày dặn 300gsm',
       'In 4 màu sắc nét, mặt sau có logo Tiệm Cá Heooo',
-      'Kèm bao đựng và chỗ viết lời chúc riêng'
+      'Kèm bao đựng và chỗ viết lời chúc riêng',
     ],
     link: '',
-    art: 'xmasCheers'
+    art: 'xmasCheers',
   },
   {
     id: 'banh-dau',
@@ -78,9 +75,10 @@ const PRODUCTS = [
     taglineVi: 'Một lát bánh cho ngày dài.',
     descVi:
       'Một lát bánh kem có quả dâu đỏ trên cùng. Gửi kèm lời chúc mừng sinh nhật, hoặc để trên bàn cho vui.',
-    descEn: 'A slice of cream cake with a strawberry on top. Good for birthdays.',
+    descEn:
+      'A slice of cream cake with a strawberry on top. Good for birthdays.',
     link: '',
-    art: 'strawberryCake'
+    art: 'strawberryCake',
   },
   {
     id: 'meo-doc-sach',
@@ -92,7 +90,7 @@ const PRODUCTS = [
       'Một bạn mèo ôm cuốn sách mở, mắt dán vào trang giấy. Hợp với người hay trốn vào sách, hoặc để nhắc ai đó đọc tiếp.',
     descEn: 'A round cat hugging an open book. For people who hide in books.',
     link: '',
-    art: 'readingCat'
+    art: 'readingCat',
   },
   {
     id: 'meo-xanh',
@@ -104,7 +102,7 @@ const PRODUCTS = [
       'Bạn mèo xanh có bong bóng nói ở trên đầu, chỗ trống để mày viết câu của mình. Gửi khi muốn nói một câu ngắn.',
     descEn: 'A blue cat with an empty speech bubble for your own line.',
     link: '',
-    art: 'blueCat'
+    art: 'blueCat',
   },
   {
     id: 'binh-hoa',
@@ -116,7 +114,7 @@ const PRODUCTS = [
       'Ba cành hoa dài cắm trong bình gốm, vẽ bằng nét mảnh. Gửi khi không có hoa thật để tặng.',
     descEn: 'Three long stems in a stoneware jug, drawn in thin lines.',
     link: '',
-    art: 'flowerJug'
+    art: 'flowerJug',
   },
   {
     id: 'mat-troi-ngu',
@@ -128,7 +126,7 @@ const PRODUCTS = [
       'Mặt trời nhắm mắt ngủ giữa các tia. Hợp với người đang cần nghỉ, hoặc để dán lên tường chỗ làm việc.',
     descEn: 'A sun asleep between its rays. For someone who needs a rest.',
     link: '',
-    art: 'sleepySun'
+    art: 'sleepySun',
   },
   {
     id: 'ech-om-tim',
@@ -140,6 +138,6 @@ const PRODUCTS = [
       'Bạn ếch xanh hai tay ôm một trái tim đỏ. Tấm này để tỏ tình, hoặc để nhắc ai đó là mày nhớ họ.',
     descEn: 'A green frog holding a red heart in both hands.',
     link: '',
-    art: 'loveFrog'
-  }
+    art: 'loveFrog',
+  },
 ];

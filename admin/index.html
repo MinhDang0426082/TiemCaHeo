@@ -1,0 +1,1023 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>Quản trị — Tiệm Cá Heo</title>
+    <link rel="stylesheet" href="/css/styles.css" />
+    <link rel="stylesheet" href="/admin/admin.css" />
+  </head>
+  <body class="admin-page">
+    <aside class="admin-sidebar" aria-label="Điều hướng quản trị">
+      <a class="admin-brand" href="/" target="_blank" rel="noopener"
+        >Tiệm Cá Heo ✨</a
+      >
+      <p class="admin-eyebrow">QUẢN LÝ</p>
+      <div class="admin-overview" aria-label="Tổng quan sản phẩm">
+        <span>Tổng quan</span>
+        <strong id="overview-count">0 sản phẩm</strong>
+        <small id="overview-status">0 xuất bản · 0 nháp</small>
+      </div>
+      <nav class="admin-nav-group" aria-label="Quản lý nội dung">
+        <a
+          class="admin-nav-link is-active"
+          href="#products-section"
+          data-admin-nav="products"
+          aria-current="page"
+          >Sản phẩm</a
+        >
+        <a
+          class="admin-nav-link"
+          href="#categories-section"
+          data-admin-nav="categories"
+          >Danh mục</a
+        >
+        <a class="admin-nav-link" href="#hero-section" data-admin-nav="hero"
+          >Ảnh nổi bật trang chủ</a
+        >
+        <a
+          class="admin-nav-link admin-nav-orders"
+          href="#orders-section"
+          data-admin-nav="orders"
+          ><span>Đơn hàng</span
+          ><span id="order-badge" class="admin-badge" hidden>0</span></a
+        >
+      </nav>
+      <p class="admin-eyebrow admin-system">HỆ THỐNG</p>
+      <nav class="admin-nav-group" aria-label="Hệ thống">
+        <a
+          class="admin-nav-link"
+          href="#settings-section"
+          data-admin-nav="settings"
+          >Cài đặt</a
+        >
+        <a class="admin-nav-link" href="/" target="_blank" rel="noopener"
+          >Xem trang khách ↗</a
+        >
+      </nav>
+    </aside>
+    <div
+      id="admin-toast-root"
+      class="admin-toast-root"
+      aria-live="polite"
+      aria-atomic="true"
+    ></div>
+    <main class="admin-panel">
+      <header class="admin-topbar">
+        <div class="admin-mobile-brand">
+          <a href="/">Tiệm Cá Heo ✨</a>
+          <a
+            class="admin-mobile-storefront"
+            href="/"
+            target="_blank"
+            rel="noopener"
+            >Xem trang khách ↗</a
+          >
+        </div>
+        <h1 id="admin-page-title">Quản trị sản phẩm</h1>
+        <div class="admin-filters" id="admin-topbar-filters">
+          <label for="product-filter" class="sr-only"
+            >Lọc theo trạng thái</label
+          >
+          <select id="product-filter">
+            <option value="">Tất cả trạng thái</option>
+            <option value="published">Đang xuất bản</option>
+            <option value="draft">Bản nháp</option>
+          </select>
+        </div>
+        <div class="admin-owner" aria-label="Chủ shop, Quản trị viên">
+          <span aria-hidden="true">✦</span
+          ><span>Chủ shop<small>Quản trị viên</small></span>
+        </div>
+      </header>
+      <nav
+        class="admin-mobile-tabs"
+        aria-label="Điều hướng nhanh trên điện thoại"
+      >
+        <a
+          class="admin-mobile-tab is-active"
+          href="#products-section"
+          data-admin-nav="products"
+          aria-current="page"
+          >Sản phẩm</a
+        >
+        <a
+          class="admin-mobile-tab"
+          href="#categories-section"
+          data-admin-nav="categories"
+          >Danh mục</a
+        >
+        <a class="admin-mobile-tab" href="#hero-section" data-admin-nav="hero"
+          >Hero</a
+        >
+        <a
+          class="admin-mobile-tab admin-mobile-tab--orders"
+          href="#orders-section"
+          data-admin-nav="orders"
+          ><span>Đơn hàng</span
+          ><span id="order-badge-mobile" class="admin-badge" hidden>0</span></a
+        >
+        <a
+          class="admin-mobile-tab"
+          href="#settings-section"
+          data-admin-nav="settings"
+          >Cài đặt</a
+        >
+      </nav>
+      <div class="admin-workspace">
+        <div id="admin-main-sections">
+          <div id="products-section">
+            <p id="message" role="alert" aria-live="polite"></p>
+            <form id="product-form">
+              <input type="hidden" name="dbId" />
+              <input type="hidden" name="mediaId" />
+              <div class="admin-subheader">
+                <div>
+                  <p class="admin-eyebrow">BƯU THIẾP / SẢN PHẨM</p>
+                  <h2 id="form-title">Thêm sản phẩm mới</h2>
+                </div>
+                <div class="admin-actions">
+                  <button id="new-product" type="button">Thêm mới</button>
+                  <button class="btn btn--primary" type="submit">
+                    Lưu sản phẩm
+                  </button>
+                </div>
+              </div>
+              <section
+                class="admin-card admin-info"
+                aria-labelledby="info-heading"
+              >
+                <h3 id="info-heading">Thông tin sản phẩm</h3>
+                <div class="admin-fields">
+                  <label class="field-name"
+                    >Tên sản phẩm <input name="nameVi" required maxlength="120"
+                  /></label>
+                  <label class="field-tagline"
+                    >Giới thiệu ngắn <input name="taglineVi" maxlength="500"
+                  /></label>
+                  <label class="field-description"
+                    >Mô tả
+                    <textarea
+                      name="descVi"
+                      required
+                      maxlength="3000"
+                    ></textarea>
+                  </label>
+                  <label class="field-specs"
+                    >Thông số (mỗi dòng một mục)
+                    <textarea
+                      name="specs"
+                      placeholder="Mỗi dòng một thông số"
+                    ></textarea>
+                  </label>
+                </div>
+              </section>
+              <section
+                class="admin-card admin-media"
+                aria-labelledby="media-heading"
+              >
+                <h3 id="media-heading">Hình ảnh & Minh họa (1–3 ảnh)</h3>
+                <div id="image-preview" aria-live="polite"></div>
+                <div
+                  id="image-slots"
+                  class="admin-image-slots"
+                  aria-label="Danh sách 3 slot ảnh sản phẩm"
+                ></div>
+                <p class="admin-hint">
+                  Slot 1 là ảnh đại diện chính. Tải lên tối đa 3 ảnh hoặc chọn
+                  hình vẽ có sẵn bên dưới.
+                </p>
+                <div
+                  id="art-choices"
+                  class="admin-thumbnails"
+                  aria-label="Chọn nhanh hình vẽ"
+                ></div>
+                <label class="field-file"
+                  >Chọn ảnh mới (tối đa 3 ảnh)
+                  <input
+                    name="file"
+                    type="file"
+                    multiple
+                    accept="image/jpeg,image/png,image/webp"
+                /></label>
+                <button id="remove-image" type="button">Gỡ tất cả ảnh</button>
+              </section>
+              <section
+                class="admin-card admin-price"
+                aria-labelledby="price-heading"
+              >
+                <h3 id="price-heading">Giá & Kênh bán</h3>
+                <div class="admin-fields">
+                  <label class="field-price"
+                    >Giá (VND)
+                    <input
+                      name="priceVnd"
+                      type="number"
+                      required
+                      min="1"
+                      step="1" /><small
+                      id="price-preview"
+                      aria-live="polite"
+                    ></small
+                  ></label>
+                  <label class="field-link"
+                    >Link mua ngoài (tùy chọn, HTTPS)
+                    <input name="link" type="url" placeholder="https://..."
+                  /></label>
+                </div>
+              </section>
+              <section
+                class="admin-card admin-publish"
+                aria-labelledby="publish-heading"
+              >
+                <h3 id="publish-heading">Trạng thái hiển thị</h3>
+                <label class="field-art"
+                  >Hình vẽ có sẵn
+                  <select name="art">
+                    <option value="">Không chọn</option>
+                    <option value="xmasCouple">Cặp đôi Giáng sinh</option>
+                    <option value="xmasDog">Cún Giáng sinh</option>
+                    <option value="xmasCheers">Cụng ly Giáng sinh</option>
+                    <option value="strawberryCake">Bánh dâu</option>
+                    <option value="readingCat">Mèo đọc sách</option>
+                    <option value="blueCat">Mèo xanh</option>
+                    <option value="flowerJug">Bình hoa</option>
+                    <option value="sleepySun">Mặt trời ngủ</option>
+                    <option value="loveFrog">Ếch ôm tim</option>
+                  </select>
+                </label>
+                <label
+                  >Danh mục
+                  <select name="category" id="product-category-select">
+                    <option value="">Chưa phân loại</option>
+                    <option value="postcard">Postcard</option>
+                    <option value="lot-ly">Lót ly</option>
+                    <option value="stickers">Stickers</option>
+                    <option value="phu-kien">Phụ kiện</option>
+                  </select>
+                </label>
+                <label class="field-status"
+                  >Trạng thái
+                  <select name="status">
+                    <option value="draft">Ẩn</option>
+                    <option value="published">Xuất bản</option>
+                  </select>
+                </label>
+                <label class="field-out-of-stock admin-checkbox">
+                  <input name="outOfStock" type="checkbox" />
+                  <span>Tạm hết hàng</span>
+                </label>
+              </section>
+            </form>
+
+            <section class="admin-list-card" aria-labelledby="list-heading">
+              <div class="admin-list-heading">
+                <h2 id="list-heading">Sản phẩm</h2>
+                <span id="product-count"></span>
+              </div>
+              <div class="admin-table-head" aria-hidden="true">
+                <span>Ảnh</span><span>Tên sản phẩm</span><span>Giá bán</span
+                ><span>Trạng thái</span><span>Thao tác</span>
+              </div>
+              <div id="product-list" aria-live="polite">Đang tải…</div>
+            </section>
+          </div>
+
+          <section
+            class="admin-list-card admin-cms-card"
+            id="categories-section"
+            aria-labelledby="categories-heading"
+          >
+            <div class="admin-list-heading">
+              <h2 id="categories-heading">Quản lý Danh mục</h2>
+              <span id="category-count"></span>
+            </div>
+            <p class="admin-hint">
+              Sửa tên trực tiếp trong ô rồi bấm Lưu, dùng mũi tên để đổi thứ tự
+              hiển thị ngoài trang khách.
+            </p>
+            <p id="category-message" role="status" aria-live="polite"></p>
+            <div id="category-list" class="admin-category-list">Đang tải…</div>
+            <form id="category-add-form" class="admin-category-add">
+              <label class="sr-only" for="new-category-name"
+                >Tên danh mục mới</label
+              >
+              <input
+                id="new-category-name"
+                name="name"
+                type="text"
+                maxlength="80"
+                required
+                placeholder="Tên danh mục mới (VD: Móc khóa, Sổ tay…)"
+              />
+              <button class="btn btn--primary" type="submit">
+                + Thêm danh mục
+              </button>
+            </form>
+          </section>
+
+          <section
+            class="admin-list-card admin-cms-card"
+            id="hero-section"
+            aria-labelledby="hero-heading"
+          >
+            <div class="admin-list-heading">
+              <h2 id="hero-heading">Banner / Ảnh nổi bật trang chủ</h2>
+              <button id="hero-save" class="btn btn--primary" type="button">
+                Lưu 3 ảnh Hero
+              </button>
+            </div>
+            <p class="admin-hint">
+              Tải lên hoặc đổi 3 vị trí ảnh nổi bật ngay dưới lời chào trang
+              chủ. Xem trước bố cục thực tế trước khi bấm Lưu.
+            </p>
+            <p id="hero-message" role="status" aria-live="polite"></p>
+            <div id="hero-preview-stage" class="admin-hero-stage"></div>
+            <div id="hero-controls" class="admin-hero-controls"></div>
+          </section>
+
+          <section
+            class="admin-list-card admin-orders"
+            id="orders-section"
+            aria-labelledby="orders-heading"
+          >
+            <div class="admin-list-heading">
+              <h2 id="orders-heading">Đơn hàng</h2>
+              <div class="order-heading-meta">
+                <span id="order-live-status" class="order-live-dot"
+                  >Đang đồng bộ trực tiếp</span
+                >
+                <button
+                  id="order-sound-toggle"
+                  type="button"
+                  class="order-sound-btn"
+                  aria-pressed="true"
+                >
+                  Âm báo: Bật
+                </button>
+                <span id="order-count"></span>
+              </div>
+            </div>
+            <div class="order-kpis" aria-label="Thống kê nhanh đơn hàng">
+              <button
+                type="button"
+                class="order-kpi order-kpi--pending is-clickable"
+                data-kpi-filter="PENDING_CONFIRMATION"
+                aria-pressed="false"
+              >
+                <span class="order-kpi__label">Chờ xác nhận</span>
+                <strong id="kpi-pending" class="order-kpi__value">0</strong>
+                <span class="order-kpi__hint">Bấm để lọc đơn cần duyệt</span>
+              </button>
+              <button
+                type="button"
+                class="order-kpi order-kpi--shipping is-clickable"
+                data-kpi-filter="SHIPPING"
+                aria-pressed="false"
+              >
+                <span class="order-kpi__label">Đang giao</span>
+                <strong id="kpi-shipping" class="order-kpi__value">0</strong>
+                <span class="order-kpi__hint">Bấm để xem đơn đang giao</span>
+              </button>
+              <div class="order-kpi order-kpi--revenue">
+                <span class="order-kpi__label">Doanh thu hoàn thành</span>
+                <strong id="kpi-revenue" class="order-kpi__value">0₫</strong>
+              </div>
+            </div>
+            <div class="order-toolbar">
+              <div
+                id="order-status-filters"
+                class="order-filter-pills"
+                role="group"
+                aria-label="Lọc đơn hàng theo trạng thái"
+              >
+                <button
+                  type="button"
+                  class="order-filter-pill is-active"
+                  data-order-status=""
+                  aria-pressed="true"
+                >
+                  Tất cả
+                </button>
+                <button
+                  type="button"
+                  class="order-filter-pill"
+                  data-order-status="PENDING_CONFIRMATION"
+                  aria-pressed="false"
+                >
+                  Chờ xác nhận
+                </button>
+                <button
+                  type="button"
+                  class="order-filter-pill"
+                  data-order-status="CONFIRMED"
+                  aria-pressed="false"
+                >
+                  Đã xác nhận
+                </button>
+                <button
+                  type="button"
+                  class="order-filter-pill"
+                  data-order-status="SHIPPING"
+                  aria-pressed="false"
+                >
+                  Đang giao
+                </button>
+                <button
+                  type="button"
+                  class="order-filter-pill"
+                  data-order-status="COMPLETED"
+                  aria-pressed="false"
+                >
+                  Hoàn thành
+                </button>
+                <button
+                  type="button"
+                  class="order-filter-pill"
+                  data-order-status="CANCELLED"
+                  aria-pressed="false"
+                >
+                  Đã hủy
+                </button>
+              </div>
+              <div class="order-search-wrap">
+                <label for="order-search" class="sr-only"
+                  >Tìm kiếm đơn hàng</label
+                >
+                <input
+                  id="order-search"
+                  type="search"
+                  maxlength="100"
+                  placeholder="Tìm mã đơn, SĐT, tên khách…"
+                />
+              </div>
+            </div>
+            <p id="order-message" role="status" aria-live="polite"></p>
+            <div id="order-list" aria-live="polite">Đang tải…</div>
+            <nav class="order-pages" aria-label="Trang đơn hàng">
+              <button id="orders-prev" type="button" disabled>
+                Trang trước
+              </button>
+              <span id="orders-page"></span>
+              <button id="orders-next" type="button" disabled>Trang sau</button>
+            </nav>
+            <section
+              id="order-detail"
+              aria-labelledby="order-detail-heading"
+              hidden
+            >
+              <div class="order-detail-header">
+                <h3 id="order-detail-heading">Chi tiết & Xác nhận đơn hàng</h3>
+                <div class="order-detail-header__actions">
+                  <button
+                    id="order-copy-info"
+                    type="button"
+                    class="order-copy-btn"
+                    hidden
+                  >
+                    Copy thông tin giao hàng
+                  </button>
+                  <button
+                    id="order-detail-close"
+                    type="button"
+                    class="order-close-btn"
+                  >
+                    Đóng
+                  </button>
+                </div>
+              </div>
+              <div id="order-detail-content"></div>
+              <div id="order-actions"></div>
+            </section>
+          </section>
+        </div>
+
+        <section
+          id="settings-section"
+          class="admin-settings"
+          aria-labelledby="settings-heading"
+          hidden
+        >
+          <div class="admin-subheader">
+            <div>
+              <p class="admin-eyebrow">HỆ THỐNG / CỬA HÀNG</p>
+              <h2 id="settings-heading">Cài đặt cửa hàng</h2>
+            </div>
+            <div class="admin-actions">
+              <button
+                type="button"
+                id="settings-back"
+                data-admin-nav="products"
+              >
+                ← Quay lại sản phẩm
+              </button>
+              <button
+                class="btn btn--primary"
+                type="submit"
+                form="settings-form"
+              >
+                Lưu cài đặt
+              </button>
+            </div>
+          </div>
+          <p id="settings-message" role="status" aria-live="polite"></p>
+          <form id="settings-form" class="admin-settings-grid">
+            <section class="admin-card" aria-labelledby="shop-info-heading">
+              <h3 id="shop-info-heading">Thông tin cửa hàng & Lời chào Hero</h3>
+              <div class="admin-settings-fields">
+                <label
+                  >Tên shop <input name="shopName" maxlength="120" required
+                /></label>
+                <label
+                  >Tiêu đề Hero trang chủ
+                  <input name="heroTitle" maxlength="160" required
+                /></label>
+                <label
+                  >Câu chào ngắn dưới tiêu đề Hero
+                  <textarea
+                    name="heroSubtitle"
+                    maxlength="500"
+                    rows="3"
+                  ></textarea>
+                </label>
+              </div>
+            </section>
+            <section class="admin-card" aria-labelledby="contact-info-heading">
+              <h3 id="contact-info-heading">
+                Thông tin liên hệ (Footer trang khách)
+              </h3>
+              <div class="admin-settings-fields">
+                <label
+                  >Tên hiển thị Facebook
+                  <input name="contactFacebookName" maxlength="120"
+                /></label>
+                <label
+                  >Link Facebook (https://..., không bắt buộc)
+                  <input
+                    name="contactFacebookUrl"
+                    type="url"
+                    maxlength="500"
+                    placeholder="https://facebook.com/..."
+                /></label>
+                <label
+                  >Tên hiển thị Instagram
+                  <input name="contactInstagramName" maxlength="120"
+                /></label>
+                <label
+                  >Link Instagram (https://...)
+                  <input
+                    name="contactInstagramUrl"
+                    type="url"
+                    maxlength="500"
+                    placeholder="https://www.instagram.com/..."
+                /></label>
+                <label
+                  >Số điện thoại / Zalo
+                  <input
+                    name="contactPhone"
+                    type="tel"
+                    maxlength="40"
+                    placeholder="0396.383.900"
+                /></label>
+              </div>
+            </section>
+
+            <section
+              class="admin-card admin-settings-theme"
+              aria-labelledby="theme-settings-heading"
+            >
+              <div class="admin-theme-head">
+                <h3 id="theme-settings-heading">
+                  Màu nền & Giao diện trang khách
+                </h3>
+                <button id="theme-reset-btn" type="button">
+                  Khôi phục màu mặc định
+                </button>
+              </div>
+              <p class="admin-hint">
+                Chọn nhanh bảng màu gợi ý hoặc tự phối màu nền, nút bấm, chữ và
+                Footer theo ý thích. Bấm "Lưu cài đặt" để đồng bộ ngay ra trang
+                khách.
+              </p>
+              <div
+                class="theme-presets"
+                role="group"
+                aria-label="Bảng màu gợi ý"
+              >
+                <button
+                  type="button"
+                  class="theme-preset-btn is-active"
+                  data-theme-preset="pink"
+                  data-bg="#fff0f5"
+                  data-surface="#ffd9e4"
+                  data-accent="#d92d4c"
+                  data-ink="#1f2a55"
+                  data-footer="#24294a"
+                  aria-pressed="true"
+                >
+                  <span class="theme-preset-swatches" aria-hidden="true">
+                    <span
+                      class="theme-preset-swatch"
+                      style="background: #fff0f5"
+                    ></span>
+                    <span
+                      class="theme-preset-swatch"
+                      style="background: #d92d4c"
+                    ></span>
+                    <span
+                      class="theme-preset-swatch"
+                      style="background: #24294a"
+                    ></span>
+                  </span>
+                  <span>Hồng Cá Heo (Mặc định)</span>
+                </button>
+                <button
+                  type="button"
+                  class="theme-preset-btn"
+                  data-theme-preset="peach"
+                  data-bg="#fff6ee"
+                  data-surface="#ffe1c8"
+                  data-accent="#d95b38"
+                  data-ink="#2e2532"
+                  data-footer="#36293b"
+                  aria-pressed="false"
+                >
+                  <span class="theme-preset-swatches" aria-hidden="true">
+                    <span
+                      class="theme-preset-swatch"
+                      style="background: #fff6ee"
+                    ></span>
+                    <span
+                      class="theme-preset-swatch"
+                      style="background: #d95b38"
+                    ></span>
+                    <span
+                      class="theme-preset-swatch"
+                      style="background: #36293b"
+                    ></span>
+                  </span>
+                  <span>Kem Đào Ấm</span>
+                </button>
+                <button
+                  type="button"
+                  class="theme-preset-btn"
+                  data-theme-preset="sky"
+                  data-bg="#f0f9ff"
+                  data-surface="#d4eefc"
+                  data-accent="#2563eb"
+                  data-ink="#1b2a4a"
+                  data-footer="#1e3359"
+                  aria-pressed="false"
+                >
+                  <span class="theme-preset-swatches" aria-hidden="true">
+                    <span
+                      class="theme-preset-swatch"
+                      style="background: #f0f9ff"
+                    ></span>
+                    <span
+                      class="theme-preset-swatch"
+                      style="background: #2563eb"
+                    ></span>
+                    <span
+                      class="theme-preset-swatch"
+                      style="background: #1e3359"
+                    ></span>
+                  </span>
+                  <span>Xanh Trời Pastel</span>
+                </button>
+                <button
+                  type="button"
+                  class="theme-preset-btn"
+                  data-theme-preset="lavender"
+                  data-bg="#f6f2ff"
+                  data-surface="#e6dcff"
+                  data-accent="#7c3aed"
+                  data-ink="#282147"
+                  data-footer="#2e2452"
+                  aria-pressed="false"
+                >
+                  <span class="theme-preset-swatches" aria-hidden="true">
+                    <span
+                      class="theme-preset-swatch"
+                      style="background: #f6f2ff"
+                    ></span>
+                    <span
+                      class="theme-preset-swatch"
+                      style="background: #7c3aed"
+                    ></span>
+                    <span
+                      class="theme-preset-swatch"
+                      style="background: #2e2452"
+                    ></span>
+                  </span>
+                  <span>Oải Hương Nhẹ</span>
+                </button>
+                <button
+                  type="button"
+                  class="theme-preset-btn"
+                  data-theme-preset="matcha"
+                  data-bg="#f4f9f4"
+                  data-surface="#dcf0df"
+                  data-accent="#2f7d4a"
+                  data-ink="#1f3629"
+                  data-footer="#203a2b"
+                  aria-pressed="false"
+                >
+                  <span class="theme-preset-swatches" aria-hidden="true">
+                    <span
+                      class="theme-preset-swatch"
+                      style="background: #f4f9f4"
+                    ></span>
+                    <span
+                      class="theme-preset-swatch"
+                      style="background: #2f7d4a"
+                    ></span>
+                    <span
+                      class="theme-preset-swatch"
+                      style="background: #203a2b"
+                    ></span>
+                  </span>
+                  <span>Matcha Dịu</span>
+                </button>
+              </div>
+              <div class="theme-editor-layout">
+                <div class="theme-pickers">
+                  <div class="theme-color-field">
+                    <label for="theme-bg-hex">Màu nền trang chính</label>
+                    <div class="theme-color-inputs">
+                      <input
+                        type="color"
+                        data-color-picker="themeBg"
+                        value="#fff0f5"
+                        aria-label="Chọn màu nền trang chính"
+                      />
+                      <input
+                        id="theme-bg-hex"
+                        type="text"
+                        name="themeBg"
+                        value="#fff0f5"
+                        maxlength="7"
+                        pattern="^#[0-9a-fA-F]{6}$"
+                      />
+                    </div>
+                  </div>
+                  <div class="theme-color-field">
+                    <label for="theme-surface-hex">Màu nền khối phụ</label>
+                    <div class="theme-color-inputs">
+                      <input
+                        type="color"
+                        data-color-picker="themeSurface"
+                        value="#ffd9e4"
+                        aria-label="Chọn màu nền khối phụ"
+                      />
+                      <input
+                        id="theme-surface-hex"
+                        type="text"
+                        name="themeSurface"
+                        value="#ffd9e4"
+                        maxlength="7"
+                        pattern="^#[0-9a-fA-F]{6}$"
+                      />
+                    </div>
+                  </div>
+                  <div class="theme-color-field">
+                    <label for="theme-accent-hex">Màu nhấn & nút bấm</label>
+                    <div class="theme-color-inputs">
+                      <input
+                        type="color"
+                        data-color-picker="themeAccent"
+                        value="#d92d4c"
+                        aria-label="Chọn màu nhấn và nút bấm"
+                      />
+                      <input
+                        id="theme-accent-hex"
+                        type="text"
+                        name="themeAccent"
+                        value="#d92d4c"
+                        maxlength="7"
+                        pattern="^#[0-9a-fA-F]{6}$"
+                      />
+                    </div>
+                  </div>
+                  <div class="theme-color-field">
+                    <label for="theme-ink-hex">Màu chữ & tiêu đề</label>
+                    <div class="theme-color-inputs">
+                      <input
+                        type="color"
+                        data-color-picker="themeInk"
+                        value="#1f2a55"
+                        aria-label="Chọn màu chữ chính"
+                      />
+                      <input
+                        id="theme-ink-hex"
+                        type="text"
+                        name="themeInk"
+                        value="#1f2a55"
+                        maxlength="7"
+                        pattern="^#[0-9a-fA-F]{6}$"
+                      />
+                    </div>
+                  </div>
+                  <div class="theme-color-field">
+                    <label for="theme-footer-hex">Màu nền Footer</label>
+                    <div class="theme-color-inputs">
+                      <input
+                        type="color"
+                        data-color-picker="themeFooterBg"
+                        value="#24294a"
+                        aria-label="Chọn màu nền Footer"
+                      />
+                      <input
+                        id="theme-footer-hex"
+                        type="text"
+                        name="themeFooterBg"
+                        value="#24294a"
+                        maxlength="7"
+                        pattern="^#[0-9a-fA-F]{6}$"
+                      />
+                    </div>
+                  </div>
+                </div>
+                <div
+                  id="theme-live-preview"
+                  class="theme-live-preview"
+                  aria-label="Xem trước màu sắc trang khách"
+                >
+                  <div class="tpv-header">
+                    <strong id="theme-preview-brand">Tiệm Cá Heo ✨</strong>
+                    <span class="tpv-pill">Giỏ hàng (2)</span>
+                  </div>
+                  <div class="tpv-body">
+                    <div class="tpv-hero-band">
+                      <span>Tiệm Cá Heo xin chào!</span>
+                      <small>Xem trước màu nền & màu khối phụ thực tế</small>
+                    </div>
+                    <div class="tpv-product-card">
+                      <div class="tpv-product-info">
+                        <strong>Thiệp vẽ tay A6</strong>
+                        <span>35.000₫</span>
+                      </div>
+                      <span class="tpv-cta">Thêm vào giỏ</span>
+                    </div>
+                  </div>
+                  <div class="tpv-footer">
+                    Thông tin liên hệ · Tiệm Cá Heo ✨
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <section
+              class="admin-card admin-settings-shipping"
+              aria-labelledby="shipping-settings-heading"
+            >
+              <h3 id="shipping-settings-heading">Cài đặt Phí vận chuyển</h3>
+              <p class="admin-hint">
+                Khi nhập phí ship mặc định, giỏ hàng trang khách sẽ tự cộng sẵn
+                phí vận chuyển và tổng thanh toán. Chủ shop vẫn có thể sửa lại
+                phí ship riêng cho từng đơn ở mục Đơn hàng.
+              </p>
+              <div class="admin-settings-fields admin-shipping-fields">
+                <label
+                  >Phí ship mặc định toàn shop (VND)
+                  <input
+                    name="defaultShippingVnd"
+                    type="number"
+                    min="0"
+                    max="50000000"
+                    step="1"
+                    placeholder="VD: 25000 (để trống = báo sau)"
+                  />
+                  <small id="default-ship-preview" class="admin-hint"></small>
+                </label>
+                <label
+                  >Miễn phí ship cho đơn từ (VND, tùy chọn)
+                  <input
+                    name="freeShipMinVnd"
+                    type="number"
+                    min="0"
+                    max="500000000"
+                    step="1"
+                    placeholder="VD: 200000 (để trống = không áp)"
+                  />
+                  <small id="free-ship-preview" class="admin-hint"></small>
+                </label>
+              </div>
+            </section>
+
+            <section
+              class="admin-card admin-settings-about"
+              aria-labelledby="about-settings-heading"
+            >
+              <h3 id="about-settings-heading">
+                Giới thiệu Về Tiệm Cá Heo & Ảnh đại diện
+              </h3>
+              <input type="hidden" name="aboutMediaId" />
+              <div class="admin-about-layout">
+                <div class="admin-settings-fields">
+                  <label
+                    >Tiêu đề mục Giới thiệu
+                    <input name="aboutTitle" maxlength="120"
+                  /></label>
+                  <label
+                    >Nội dung giới thiệu
+                    <textarea
+                      name="aboutBody"
+                      maxlength="1500"
+                      rows="5"
+                    ></textarea>
+                  </label>
+                </div>
+                <div class="admin-about-media">
+                  <div class="admin-about-preview">
+                    <img
+                      id="about-image-preview"
+                      src="/img/logo-tiem-ca-heo.png"
+                      alt="Ảnh đại diện Về Tiệm Cá Heo"
+                    />
+                  </div>
+                  <label class="admin-about-upload"
+                    >Tải ảnh mới (JPEG, PNG, WebP)
+                    <input
+                      id="about-image-file"
+                      type="file"
+                      accept="image/jpeg,image/png,image/webp"
+                  /></label>
+                  <button id="about-image-reset" type="button">
+                    Khôi phục ảnh mặc định
+                  </button>
+                </div>
+              </div>
+            </section>
+
+            <section
+              class="admin-card admin-settings-faq"
+              aria-labelledby="faq-settings-heading"
+            >
+              <div class="admin-faq-head">
+                <h3 id="faq-settings-heading">Câu hỏi thường gặp (FAQ)</h3>
+                <span id="faq-count" class="admin-faq-count"
+                  >0 / 10 câu hỏi</span
+                >
+              </div>
+              <p class="admin-hint">
+                Thêm tối đa 10 câu hỏi thường gặp hiển thị ở trang chủ. Mỗi câu
+                cần có đủ cả câu hỏi và câu trả lời.
+              </p>
+              <div id="faq-list" class="admin-faq-list"></div>
+              <div class="admin-faq-actions">
+                <button id="faq-add" type="button">+ Thêm câu hỏi</button>
+              </div>
+            </section>
+
+            <div class="admin-settings-footer">
+              <button class="btn btn--primary" type="submit">
+                Lưu cài đặt
+              </button>
+            </div>
+          </form>
+
+          <section
+            class="admin-card admin-password-card"
+            aria-labelledby="password-heading"
+          >
+            <h3 id="password-heading">Tài khoản & Đổi mật khẩu quản trị</h3>
+            <p id="password-message" role="status" aria-live="polite"></p>
+            <form id="password-form" class="admin-password-fields">
+              <label
+                >Mật khẩu hiện tại
+                <input
+                  name="currentPassword"
+                  type="password"
+                  autocomplete="current-password"
+                  required
+              /></label>
+              <label
+                >Mật khẩu mới (ít nhất 12 ký tự)
+                <input
+                  name="newPassword"
+                  type="password"
+                  autocomplete="new-password"
+                  minlength="12"
+                  required
+              /></label>
+              <button class="btn btn--primary" type="submit">
+                Cập nhật mật khẩu
+              </button>
+            </form>
+          </section>
+        </section>
+
+        <button class="btn btn--primary" id="logout" type="button">
+          Đăng xuất
+        </button>
+      </div>
+    </main>
+    <script src="/js/art.js"></script>
+    <script src="/admin/products.js"></script>
+    <script src="/admin/cms.js"></script>
+    <script src="/admin/orders.js"></script>
+    <script src="/admin/logout.js"></script>
+  </body>
+</html>

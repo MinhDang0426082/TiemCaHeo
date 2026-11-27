@@ -22,7 +22,7 @@ window.PeachyCap = (function () {
     memory: 0,
     webgl: false,
     reduced: false,
-    fps: 0
+    fps: 0,
   };
 
   function gl() {
@@ -34,9 +34,11 @@ window.PeachyCap = (function () {
         cv.getContext('experimental-webgl');
       if (!ctx) return false;
       // một số máy ảo báo có WebGL nhưng không vẽ được gì
-      var ok = typeof ctx.getParameter === 'function' && !!ctx.getParameter(ctx.VERSION);
+      var ok =
+        typeof ctx.getParameter === 'function' &&
+        !!ctx.getParameter(ctx.VERSION);
       return ok;
-    } catch (e) {
+    } catch {
       return false;
     }
   }
@@ -69,7 +71,8 @@ window.PeachyCap = (function () {
 
   function decide() {
     state.reduced =
-      window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      window.matchMedia &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     state.cores = navigator.hardwareConcurrency || 2;
     state.memory = navigator.deviceMemory || 0;
     state.webgl = gl();
@@ -82,7 +85,7 @@ window.PeachyCap = (function () {
     try {
       var m = /tier=(min|low|high)/i.exec(location.hash || '');
       if (m) forced = m[1].toLowerCase();
-    } catch (e) {}
+    } catch {}
     if (forced) {
       state.tier = forced;
       state.reason = 'Ép bằng #tier=' + forced;
@@ -113,14 +116,18 @@ window.PeachyCap = (function () {
       state.reason = 'CPU hoặc RAM thấp';
       return state;
     }
-    if (/Mobi|Android|iPhone|iPad/i.test(navigator.userAgent) && state.cores <= 4) {
+    if (
+      /Mobi|Android|iPhone|iPad/i.test(navigator.userAgent) &&
+      state.cores <= 4
+    ) {
       state.tier = 'low';
       state.reason = 'Điện thoại cấu hình thấp';
       return state;
     }
 
     state.tier = 'high';
-    state.reason = state.cores + ' nhân · ' + (state.memory || '?') + 'GB · có WebGL';
+    state.reason =
+      state.cores + ' nhân · ' + (state.memory || '?') + 'GB · có WebGL';
     return state;
   }
 
@@ -151,6 +158,6 @@ window.PeachyCap = (function () {
         done(state);
       });
     },
-    apply: apply
+    apply: apply,
   };
 })();

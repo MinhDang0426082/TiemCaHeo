@@ -1,345 +1,834 @@
 <!doctype html>
 <html lang="vi" data-type="product" data-radius="soft" data-buttons="pill">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
 
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>Tiệm Cá Heo✨: bưu thiếp & quà tặng dễ thương</title>
+    <meta
+      name="description"
+      content="Khám phá bưu thiếp và quà tặng Tiệm Cá Heo✨. Thêm vào giỏ, đăng nhập rồi gửi đơn để tiệm xác nhận."
+    />
+    <meta name="page-type" content="product" />
+    <meta name="site-kind" content="other" />
+    <meta name="theme-color" content="#fff0f5" />
 
-  <title>Tiệm Cá Heo✨: bưu thiếp & quà tặng dễ thương</title>
-  <meta name="description"
-    content="Bộ sưu tập bưu thiếp vẽ tay và thiệp Giáng Sinh Tiệm Cá Heo✨, in trên giấy mỹ thuật 300gsm. Chọn một tấm rồi bấm mua.">
-  <meta name="page-type" content="product">
-  <meta name="site-kind" content="other">
-  <meta name="theme-color" content="#fff0f5">
+    <meta property="og:type" content="website" />
+    <meta
+      property="og:title"
+      content="Tiệm Cá Heo✨: bưu thiếp & quà tặng dễ thương"
+    />
+    <meta
+      property="og:description"
+      content="Bộ sưu tập bưu thiếp vẽ tay và thiệp Giáng Sinh Tiệm Cá Heo✨, in trên giấy mỹ thuật 300gsm."
+    />
+    <meta property="og:image" content="img/logo-tiem-ca-heo.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <!-- canonical: chờ tên miền thật của shop -->
 
-  <meta property="og:type" content="website">
-  <meta property="og:title" content="Tiệm Cá Heo✨: bưu thiếp & quà tặng dễ thương">
-  <meta property="og:description" content="Bộ sưu tập bưu thiếp vẽ tay và thiệp Giáng Sinh Tiệm Cá Heo✨, in trên giấy mỹ thuật 300gsm.">
-  <meta property="og:image" content="img/logo-tiem-ca-heo.png">
-  <meta name="twitter:card" content="summary_large_image">
-  <!-- canonical: chờ tên miền thật của shop -->
+    <link rel="icon" href="img/logo-tiem-ca-heo.png" type="image/png" />
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
 
-  <link rel="icon" href="img/logo-tiem-ca-heo.png" type="image/png">
-  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Nunito:wght@400..700&display=swap"
+      rel="stylesheet"
+    />
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400..700&display=swap" rel="stylesheet">
+    <link
+      rel="preload"
+      href="fonts/DFVN Hogfish.otf"
+      as="font"
+      type="font/otf"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="fonts/DFVN LazyFox.otf"
+      as="font"
+      type="font/otf"
+      crossorigin
+    />
+    <link rel="stylesheet" href="css/styles.css" />
 
-  <link rel="preload" href="fonts/DFVN Hogfish.otf" as="font" type="font/otf" crossorigin>
-  <link rel="preload" href="fonts/DFVN LazyFox.otf" as="font" type="font/otf" crossorigin>
-  <link rel="stylesheet" href="css/styles.css">
-
-  <!-- Hero vào trang một lần. Chữ chỉ ẩn khi script này chạy được,
+    <!-- Hero vào trang một lần. Chữ chỉ ẩn khi script này chạy được,
      nên tắt JS hay giảm chuyển động thì trang vẫn hiện đủ. -->
-  <script>document.documentElement.classList.add('m-enter'); setTimeout(function () { document.documentElement.classList.add('m-enter-done') }, 140)</script>
-</head>
+    <script>
+      document.documentElement.classList.add('m-enter');
+      setTimeout(function () {
+        document.documentElement.classList.add('m-enter-done');
+      }, 140);
+      try {
+        var cachedTheme = JSON.parse(
+          localStorage.getItem('peachy-theme-cache') || 'null',
+        );
+        if (cachedTheme && typeof cachedTheme === 'object') {
+          var rootStyle = document.documentElement.style;
+          Object.keys(cachedTheme).forEach(function (prop) {
+            if (
+              /^--[a-z-]+$/.test(prop) &&
+              typeof cachedTheme[prop] === 'string'
+            ) {
+              rootStyle.setProperty(prop, cachedTheme[prop]);
+            }
+          });
+        }
+      } catch {
+        // Bỏ qua nếu trình duyệt chặn localStorage
+      }
+    </script>
+  </head>
 
-<body>
-
-  <!-- ============================================================
+  <body>
+    <!-- ============================================================
      HEADER   (dealt: nav-split · mark stack)
      ============================================================ -->
-  <header class="nav">
-    <div class="wrap nav__inner">
+    <header class="nav" id="site-header">
+      <div
+        class="scroll-progress"
+        id="scroll-progress"
+        aria-hidden="true"
+      ></div>
+      <div class="wrap nav__inner">
+        <a class="skip-link" href="#top">Tới nội dung</a>
 
-      <a class="skip-link" href="#top">Tới nội dung</a>
+        <a class="brand" href="#top">
+          <span class="brand__mark" data-mark aria-hidden="true"></span>
+          <span class="brand__name" data-setting-shop-name>Tiệm Cá Heo✨</span>
+        </a>
 
-      <a class="brand" href="#top">
-        <span class="brand__mark" data-mark aria-hidden="true"></span>
-        <span class="brand__name">Tiệm Cá Heo✨</span>
-      </a>
+        <nav class="nav__links" aria-label="Mục chính">
+          <a href="#san-pham">Sản phẩm</a>
+          <a href="#hoi-dap">Câu hỏi</a>
+          <button
+            type="button"
+            class="nav__link-btn"
+            data-track-open
+            aria-controls="shop-dialog"
+          >
+            Theo dõi đơn
+          </button>
+        </nav>
 
-      <nav class="nav__links" aria-label="Mục chính">
-        <a href="#san-pham">Sản phẩm</a>
-        <a href="#trong-phong-bi">Trong phong bì</a>
-        <a href="#hoi-dap">Câu hỏi</a>
-      </nav>
+        <button
+          type="button"
+          class="nav__search"
+          data-search-open
+          aria-expanded="false"
+          aria-controls="live-search-panel"
+        >
+          <svg
+            class="nav__icon"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <circle cx="11" cy="11" r="7" />
+            <line x1="20" y1="20" x2="16.65" y2="16.65" />
+          </svg>
+          <span>Tìm kiếm</span>
+        </button>
+        <button
+          type="button"
+          class="nav__cart"
+          data-cart-open
+          aria-controls="shop-dialog"
+          aria-label="Giỏ hàng"
+        >
+          <svg
+            class="nav__icon nav__cart-icon"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.95"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path
+              d="M2.5 4.5h2.4l2.15 10.2a1.8 1.8 0 0 0 1.76 1.42h8.62a1.8 1.8 0 0 0 1.74-1.36L20.8 8.2H6.1"
+            />
+            <path
+              d="M6.4 8.2h14.4l-1.5 6.1a1.4 1.4 0 0 1-1.36 1.08H8.8a1.4 1.4 0 0 1-1.37-1.12L6.4 8.2z"
+              fill="currentColor"
+              fill-opacity="0.1"
+              stroke="none"
+            />
+            <circle
+              cx="9.6"
+              cy="19.8"
+              r="1.45"
+              fill="currentColor"
+              stroke="none"
+            />
+            <circle
+              cx="17.2"
+              cy="19.8"
+              r="1.45"
+              fill="currentColor"
+              stroke="none"
+            />
+          </svg>
+          <span class="nav__cart-badge" data-cart-count>0</span>
+        </button>
+        <button
+          type="button"
+          class="nav__account"
+          data-account-open
+          aria-controls="shop-dialog"
+        >
+          Tài khoản
+        </button>
 
-      <a class="btn btn--primary nav__cta" href="#san-pham">Mua bưu thiếp</a>
+        <button
+          class="nav__toggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="nav-sheet"
+        >
+          <span class="nav__toggle-bars" aria-hidden="true"></span>
+          <span class="nav__toggle-label">Mục</span>
+        </button>
+      </div>
+    </header>
 
-      <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="nav-sheet">
-        <span class="nav__toggle-bars" aria-hidden="true"></span>
-        <span class="nav__toggle-label">Mục</span>
-      </button>
-
+    <div
+      class="live-search"
+      id="live-search-panel"
+      role="dialog"
+      aria-label="Tìm kiếm nhanh sản phẩm"
+      hidden
+    >
+      <div class="live-search__box">
+        <div class="live-search__input-row">
+          <svg
+            class="live-search__icon"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <circle cx="11" cy="11" r="7" />
+            <line x1="20" y1="20" x2="16.65" y2="16.65" />
+          </svg>
+          <label class="sr-only" for="live-search-input">Tìm sản phẩm</label>
+          <input
+            id="live-search-input"
+            type="search"
+            autocomplete="off"
+            placeholder="Tìm bưu thiếp, lót ly, sticker..."
+          />
+          <button
+            type="button"
+            class="live-search__close"
+            data-search-close
+            aria-label="Xóa hoặc đóng tìm kiếm"
+          >
+            ✕
+          </button>
+        </div>
+        <div
+          class="live-search__dropdown"
+          data-live-search-results
+          aria-live="polite"
+        ></div>
+      </div>
     </div>
-  </header>
 
-  <div class="sheet" id="nav-sheet" hidden>
-    <nav class="sheet__nav" aria-label="Mục chính trên điện thoại">
-      <a href="#san-pham">Sản phẩm</a>
-      <a href="#trong-phong-bi">Trong phong bì</a>
-      <a href="#hoi-dap">Câu hỏi</a>
-    </nav>
-    <a class="btn btn--primary sheet__cta" href="#san-pham">Mua bưu thiếp</a>
-  </div>
+    <div class="sheet" id="nav-sheet" hidden>
+      <nav class="sheet__nav" aria-label="Mục chính trên điện thoại">
+        <a href="#san-pham">Sản phẩm</a>
+        <a href="#hoi-dap">Câu hỏi</a>
+        <button
+          type="button"
+          class="nav__link-btn"
+          data-track-open
+          aria-controls="shop-dialog"
+        >
+          Theo dõi đơn
+        </button>
+      </nav>
+    </div>
 
-  <main id="top">
-
-    <!-- ==========================================================
+    <main id="top">
+      <!-- ==========================================================
        1 · HERO   (dealt: product — head row, then the work big)
        ========================================================== -->
-    <section class="hero" data-enter aria-labelledby="hero-h">
-      <div class="wrap">
-        <div class="hero-text">
+      <section class="hero" data-enter aria-labelledby="hero-h">
+        <div class="wrap">
+          <div class="hero-text">
+            <h1 class="hero__h1" id="hero-h">
+              <span class="line"
+                ><span data-setting-hero-title
+                  >Tiệm Cá Heo xin chào!</span
+                ></span
+              >
+            </h1>
 
-          <p class="hero__notice">Khổ A6 · in 4 màu · từ 35.000₫</p>
+            <p class="hero__lead" data-setting-hero-subtitle>
+              Chào mừng bạn ghé thăm cửa hàng. Hãy thêm vào giỏ hàng nếu đã chọn
+              được sản phẩm ưng ý nhaaa ♡
+            </p>
 
-          <h1 class="hero__h1" id="hero-h">
-            <span class="line"><span>Bưu thiếp vẽ tay khổ A6</span></span>
-          </h1>
-
-          <p class="hero__lead">Bưu thiếp vẽ tay và bộ thiệp Giáng Sinh đặc biệt, mỗi tấm một hình riêng. Chọn một tấm,
-            rồi bấm mua.</p>
-
-          <p class="hero__actions">
-            <a class="btn btn--primary" href="#san-pham">Mua bưu thiếp</a>
-          </p>
-
-          <!-- app.js bày các tấm thiếp vào đây. Máy mạnh thì đây là
-             cảnh 3D tương tác được; máy yếu thì vẫn là các tấm phẳng.
-             Các tấm phẳng luôn nằm dưới canvas: chúng là ảnh dự phòng
-             khi WebGL không vẽ được. -->
-          <div class="hero__stage" data-hero-stage data-product data-product-place="hero" role="group"
-            aria-label="Bộ sưu tập bưu thiếp và thiệp Giáng Sinh">
-            <noscript>
-              <p class="hero__note">Bật JavaScript để xem các mẫu bưu thiếp.</p>
-            </noscript>
+            <div class="hero__stage" aria-label="Bộ sưu tập nổi bật">
+              <figure class="hero__shot hero__shot--main" data-hero-slot="1">
+                <img
+                  src="img/thiep-cap-doi-noel.jpg"
+                  alt="Thiệp Cặp Đôi Giáng Sinh"
+                  loading="eager"
+                />
+              </figure>
+              <figure class="hero__shot hero__shot--sub" data-hero-slot="2">
+                <img
+                  src="img/thiep-cun-hop-qua.jpg"
+                  alt="Thiệp Cún Giáng Sinh An Lành"
+                  loading="eager"
+                />
+              </figure>
+              <figure class="hero__shot hero__shot--sub" data-hero-slot="3">
+                <img
+                  src="img/thiep-anh-em-cot-cheo.jpg"
+                  alt="Thiệp Cụng Ly Giáng Sinh"
+                  loading="eager"
+                />
+              </figure>
+            </div>
           </div>
-
         </div>
-      </div>
-    </section>
+      </section>
 
-    <!-- ==========================================================
+      <!-- ==========================================================
        2 · SẢN PHẨM
        ========================================================== -->
-    <section class="section" id="san-pham">
-      <div class="wrap">
-
-        <h2>Bộ sưu tập bưu thiếp</h2>
-        <p class="section__intro">Mỗi tấm in từ một hình vẽ riêng. Bấm Xem chi tiết để đọc thêm, hoặc bấm Mua để mở link
-          bán của đúng tấm đó.</p>
-
-        <div class="grid grid--cards" data-grid></div>
-
-      </div>
-    </section>
-
-    <!-- ==========================================================
-       3 · TRONG PHONG BÌ   (một màn hình)
-       ========================================================== -->
-    <section class="section section--surface" id="trong-phong-bi">
-      <div class="wrap">
-
-        <h2>Trong mỗi phong bì</h2>
-        <p class="section__intro">Bạn nhận được ba thứ: tấm bưu thiếp, một túi bảo vệ, và một sticker nhỏ cùng bộ.</p>
-
-        <div class="split split--gap">
-
-          <ul class="tiles">
-            <li class="tile">
-              <span class="tile__icon" aria-hidden="true">
-                <svg viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg" stroke-linecap="round"
-                  stroke-linejoin="round">
-                  <rect x="4" y="9" width="32" height="22" rx="3" fill="#fffdf5" stroke="#1f2a55" stroke-width="2.6" />
-                  <path d="M4 13.5 L20 23 L36 13.5" fill="none" stroke="#1f2a55" stroke-width="2.6" />
-                </svg>
-              </span>
-              <h3>Tấm bưu thiếp</h3>
-              <p>In hình vẽ bạn thấy trên trang này. Không thêm chữ nào đè lên hình.</p>
-              <dl class="tile__specs">
-                <div>
-                  <dt>Khổ</dt>
-                  <dd>A6 · 14,8 × 10,5 cm</dd>
-                </div>
-                <div>
-                  <dt>Giấy</dt>
-                  <dd>Mỹ thuật 300gsm</dd>
-                </div>
-              </dl>
-            </li>
-            <li class="tile">
-              <span class="tile__icon" aria-hidden="true">
-                <svg viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg" stroke-linecap="round"
-                  stroke-linejoin="round">
-                  <rect x="7" y="6" width="26" height="28" rx="3" fill="#ffd9e4" stroke="#1f2a55" stroke-width="2.6" />
-                  <rect x="11" y="10" width="18" height="20" rx="2" fill="#fffdf5" stroke="#1f2a55"
-                    stroke-width="2.2" />
-                  <path d="M14 16 L26 16 M14 21 L26 21 M14 26 L21 26" stroke="#1f2a55" stroke-width="2.2" />
-                </svg>
-              </span>
-              <h3>Túi bảo vệ</h3>
-              <p>Tấm thiếp nằm trong một túi trong, để góc không quăn trên đường đi.</p>
-              <dl class="tile__specs">
-                <div>
-                  <dt>Chất liệu</dt>
-                  <dd>Nhựa trong, kín bốn cạnh</dd>
-                </div>
-                <div>
-                  <dt>Công dụng</dt>
-                  <dd>Giữ khô khi trời mưa</dd>
-                </div>
-              </dl>
-            </li>
-            <li class="tile">
-              <span class="tile__icon" aria-hidden="true">
-                <svg viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg" stroke-linecap="round"
-                  stroke-linejoin="round">
-                  <path d="M20 4 C22 14 26 18 36 20 C26 22 22 26 20 36 C18 26 14 22 4 20 C14 18 18 14 20 4 Z"
-                    fill="#ffe9a8" stroke="#1f2a55" stroke-width="2.6" />
-                </svg>
-              </span>
-              <h3>Sticker nhỏ</h3>
-              <p>Một sticker doodle cùng bộ, dán lên phong bì hoặc dán lên sổ tay.</p>
-              <dl class="tile__specs">
-                <div>
-                  <dt>Kích thước</dt>
-                  <dd>Khoảng 4 × 4 cm</dd>
-                </div>
-                <div>
-                  <dt>Số lượng</dt>
-                  <dd>Một chiếc mỗi phong bì</dd>
-                </div>
-              </dl>
-            </li>
-          </ul>
-
-          <div class="frame" data-showcase role="img" aria-label="Một tấm bưu thiếp Peachy Post"></div>
-
-        </div>
-
-      </div>
-    </section>
-
-    <!-- ==========================================================
-       4 · CÂU HỎI + VỀ SHOP   (một màn hình)
-       ========================================================== -->
-    <section class="section" id="hoi-dap">
-      <div class="wrap">
-
-        <h2>Câu hỏi thường gặp</h2>
-
-        <div class="split split--gap">
-
-          <ul class="faq">
-            <li>
-              <p class="faq__q">Tôi mua bằng cách nào?</p>
-              <p class="faq__a">Bấm nút Mua ở tấm bạn muốn. Link bán của riêng tấm đó mở ra ở tab mới, bạn thanh toán
-                bên đó.</p>
-            </li>
-            <li>
-              <p class="faq__q">Hình in có giống hình trên web không?</p>
-              <p class="faq__a">Có. Tấm bưu thiếp in thẳng từ hình vẽ bạn thấy trên trang này.</p>
-            </li>
-            <li>
-              <p class="faq__q">Bưu thiếp khổ bao nhiêu, in trên giấy gì?</p>
-              <p class="faq__a">Khổ A6, 14,8 × 10,5 cm. In 4 màu trên giấy mỹ thuật 300gsm, mặt sau để trống cho bạn
-                viết.</p>
-            </li>
-            <li>
-              <p class="faq__q">Mua nhiều tấm một lúc có được không?</p>
-              <p class="faq__a">Được. Mỗi tấm mở một link riêng, bạn thêm từng tấm vào giỏ ở bên đó rồi thanh toán một
-                lần.</p>
-            </li>
-          </ul>
-
-          <div class="about" id="ve-shop">
-            <h3>Về Tiệm Cá Heo✨</h3>
-            <p>Tiệm Cá Heo vẽ và in bưu thiếp. Mỗi tấm bắt đầu từ một hình vẽ tay, rồi in thành tấm thiếp chất lượng cao để bạn
-              viết lời lên mặt sau gửi người thương.</p>
-            <div class="frame" data-showcase role="img" aria-label="Một tấm bưu thiếp của Tiệm Cá Heo"></div>
-          </div>
-
-        </div>
-
-      </div>
-    </section>
-
-  </main>
-
-  <!-- ============================================================
-     FOOTER   (dealt: close-type · footer-dark)
-     ============================================================ -->
-  <footer class="closing">
-    <div class="wrap closing__grid">
-
-      <div class="closing__row">
-        <h2>Tiệm Cá Heo vẽ thiệp, bạn gửi yêu thương.</h2>
-        <p class="closing__lead">Bưu thiếp vẽ tay và thiệp Giáng Sinh ấm áp. Chọn tấm hợp với người bạn đang nghĩ tới.</p>
-        <p class="closing__actions">
-          <a class="btn btn--primary" href="#san-pham">Mua bưu thiếp</a>
-        </p>
-      </div>
-
-      <div class="closing__row closing__row--links">
-        <div class="closing__col">
-          <h3>Tới</h3>
-          <a href="#san-pham">Sản phẩm</a>
-          <a href="#trong-phong-bi">Trong phong bì</a>
-          <a href="#hoi-dap">Câu hỏi</a>
-        </div>
-        <div class="closing__col">
-          <h3>Tiệm Cá Heo✨</h3>
-          <p class="closing__note">Shop bưu thiếp & quà tặng thủ công dễ thương.</p>
-        </div>
-        <div class="closing__col">
-          <h3>Mua</h3>
-          <p class="closing__note">Mỗi tấm mở một link bán riêng. Thêm từng tấm vào giỏ ở bên đó rồi thanh toán một lần.
+      <section class="section" id="san-pham">
+        <div class="wrap">
+          <h2>Danh mục sản phẩm</h2>
+          <p class="section__intro">
+            Click vào danh mục để xem thêm nhiều sản phẩm nè
           </p>
+          <div
+            class="shop-categories"
+            data-categories-list
+            aria-label="Danh mục sản phẩm"
+          >
+            <button
+              type="button"
+              class="shop-cat-card"
+              data-shop-category="postcard"
+              aria-pressed="false"
+            >
+              <span class="shop-cat__name">Postcard</span>
+              <span class="shop-cat__count">0 mẫu</span>
+            </button>
+            <button
+              type="button"
+              class="shop-cat-card"
+              data-shop-category="lot-ly"
+              aria-pressed="false"
+            >
+              <span class="shop-cat__name">Lót ly</span>
+              <span class="shop-cat__count">0 mẫu</span>
+            </button>
+            <button
+              type="button"
+              class="shop-cat-card"
+              data-shop-category="stickers"
+              aria-pressed="false"
+            >
+              <span class="shop-cat__name">Stickers</span>
+              <span class="shop-cat__count">0 mẫu</span>
+            </button>
+            <button
+              type="button"
+              class="shop-cat-card"
+              data-shop-category="phu-kien"
+              aria-pressed="false"
+            >
+              <span class="shop-cat__name">Phụ kiện</span>
+              <span class="shop-cat__count">0 mẫu</span>
+            </button>
+          </div>
+          <form class="shop-filters" role="search" data-shop-filters>
+            <div class="shop-filters__search">
+              <svg
+                class="shop-filters__icon"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <circle cx="11" cy="11" r="7" />
+                <line x1="20" y1="20" x2="16.65" y2="16.65" />
+              </svg>
+              <label class="sr-only" for="shop-search">Tìm sản phẩm</label>
+              <input
+                id="shop-search"
+                type="search"
+                autocomplete="off"
+                placeholder="Tìm sản phẩm…"
+              />
+            </div>
+            <div class="shop-filters__select-wrap">
+              <label class="sr-only" for="shop-category">Danh mục</label>
+              <select id="shop-category">
+                <option value="">Tất cả danh mục</option>
+                <option value="postcard">Postcard</option>
+                <option value="lot-ly">Lót ly</option>
+                <option value="stickers">Stickers</option>
+                <option value="phu-kien">Phụ kiện</option>
+              </select>
+            </div>
+            <div class="shop-filters__select-wrap">
+              <label class="sr-only" for="shop-sort">Sắp xếp</label>
+              <select id="shop-sort">
+                <option value="newest">Mới nhất</option>
+                <option value="price-asc">Giá thấp → cao</option>
+                <option value="price-desc">Giá cao → thấp</option>
+              </select>
+            </div>
+            <button type="button" class="shop-clear" data-shop-clear>
+              Xóa bộ lọc
+            </button>
+          </form>
+          <p data-shop-status role="status" aria-live="polite"></p>
+          <div class="grid grid--cards" data-grid></div>
+          <button class="btn shop-more" type="button" data-shop-more hidden>
+            Xem thêm
+          </button>
         </div>
-        <div class="closing__col">
-          <h3>Câu hỏi</h3>
-          <p class="closing__note">Hỏi về đơn hàng thì nhắn qua link bán của tấm bạn chọn.</p>
+      </section>
+
+      <!-- ==========================================================
+       3 · CÂU HỎI + VỀ SHOP
+       ========================================================== -->
+      <section class="section" id="hoi-dap">
+        <div class="wrap">
+          <h2>Câu hỏi thường gặp</h2>
+
+          <div class="split split--gap">
+            <ul class="faq">
+              <li>
+                <p class="faq__q">Tôi mua bằng cách nào?</p>
+                <p class="faq__a">
+                  Thêm sản phẩm vào giỏ hàng và chọn thanh toán -&gt; nhập thông
+                  tin và hoàn thành đơn hàng
+                </p>
+              </li>
+              <li>
+                <p class="faq__q">Hình in có giống hình trên web không?</p>
+                <p class="faq__a">
+                  Các sản phẩm khi giao đến sẽ đảm bảo giống như mẫu trên web.
+                </p>
+              </li>
+              <li>
+                <p class="faq__q">Các sản phẩm được in trên chất liệu gì?</p>
+                <p class="faq__a">
+                  Giấy mỹ thuật, decal, gốm và nhiều chất liệu khác tùy vào từng
+                  sản phẩm
+                </p>
+              </li>
+            </ul>
+
+            <div class="about" id="ve-shop">
+              <h3 data-setting-about-title>Về Tiệm Cá Heo✨</h3>
+              <p data-setting-about-body>
+                Tiệm Cá Heo là một cửa hàng nhỏ bán các sản phẩm quà tặng dễ
+                thương. Được vẽ tay độc quyền với những hình ảnh minh họa ngộ
+                nghĩnh và ý nghĩa ✨
+              </p>
+              <div class="frame" data-showcase>
+                <img
+                  src="img/logo-tiem-ca-heo.png"
+                  alt="Logo Tiệm Cá Heo"
+                  loading="lazy"
+                />
+              </div>
+            </div>
+          </div>
         </div>
-        <p class="closing__legal">Tiệm Cá Heo✨ · 2026</p>
+      </section>
+    </main>
+
+    <!-- ============================================================
+     FOOTER   (Thông tin liên hệ)
+     ============================================================ -->
+    <footer class="closing" id="lien-he">
+      <div class="wrap closing__contact">
+        <h2 class="closing__title">Thông tin liên hệ</h2>
+        <ul class="closing__list">
+          <li data-contact-fb>
+            <span class="closing__item">
+              <svg
+                class="closing__icon"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.9"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path
+                  d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"
+                />
+              </svg>
+              <span>Kim Diệu</span>
+            </span>
+          </li>
+          <li data-contact-ig>
+            <a
+              class="closing__item"
+              href="https://www.instagram.com/dolphin.printies/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <svg
+                class="closing__icon"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.9"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
+                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
+              </svg>
+              <span>dolphin.printies</span>
+            </a>
+          </li>
+          <li data-contact-phone>
+            <a
+              class="closing__item"
+              href="tel:0396383900"
+              title="Gọi hoặc nhắn Zalo 0396.383.900"
+            >
+              <svg
+                class="closing__icon"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.9"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path
+                  d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"
+                />
+              </svg>
+              <span>0396.383.900</span>
+            </a>
+          </li>
+        </ul>
       </div>
+    </footer>
 
+    <div class="fab-stack">
+      <div class="fab-contact-wrap">
+        <div
+          id="contact-fab-menu"
+          class="fab-contact-menu"
+          role="region"
+          aria-label="Kênh liên hệ trực tiếp"
+          hidden
+        >
+          <p class="fab-contact-menu__title">Liên hệ Tiệm Cá Heo</p>
+          <a
+            class="fab-channel fab-channel--fb"
+            data-fab-fb
+            href="https://www.facebook.com/search/top?q=Kim%20Di%E1%BB%87u"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <span class="fab-channel__icon" aria-hidden="true">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path
+                  d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"
+                />
+              </svg>
+            </span>
+            <span class="fab-channel__info">
+              <strong class="fab-channel__name">Facebook</strong>
+              <span class="fab-channel__sub" data-fab-fb-label>Kim Diệu</span>
+            </span>
+          </a>
+          <a
+            class="fab-channel fab-channel--ig"
+            data-fab-ig
+            href="https://www.instagram.com/dolphin.printies/"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <span class="fab-channel__icon" aria-hidden="true">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
+                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
+              </svg>
+            </span>
+            <span class="fab-channel__info">
+              <strong class="fab-channel__name">Instagram</strong>
+              <span class="fab-channel__sub" data-fab-ig-label
+                >dolphin.printies</span
+              >
+            </span>
+          </a>
+          <a
+            class="fab-channel fab-channel--phone"
+            data-fab-phone
+            href="tel:0396383900"
+          >
+            <span class="fab-channel__icon" aria-hidden="true">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path
+                  d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"
+                />
+              </svg>
+            </span>
+            <span class="fab-channel__info">
+              <strong class="fab-channel__name">Gọi điện ngay</strong>
+              <span class="fab-channel__sub" data-fab-phone-label
+                >0396.383.900</span
+              >
+            </span>
+          </a>
+        </div>
+        <button
+          type="button"
+          class="fab-contact"
+          data-contact-toggle
+          aria-expanded="false"
+          aria-controls="contact-fab-menu"
+          aria-label="Mở kênh liên hệ nhanh"
+          title="Liên hệ nhanh"
+        >
+          <svg
+            class="fab-contact__icon-chat"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path
+              d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"
+            />
+          </svg>
+          <svg
+            class="fab-contact__icon-close"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+            hidden
+          >
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
+        </button>
+      </div>
+      <button
+        type="button"
+        id="back-to-top"
+        class="back-to-top"
+        aria-label="Lên đầu trang"
+        hidden
+      >
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2.2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M12 19V5" />
+          <path d="M5 12l7-7 7 7" />
+        </svg>
+      </button>
     </div>
-  </footer>
+    <nav class="mobile-tabbar" aria-label="Điều hướng nhanh trên điện thoại">
+      <a
+        href="#top"
+        class="mobile-tabbar__item is-active"
+        data-mobile-tab="home"
+      >
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M3 10.5 12 3l9 7.5" />
+          <path d="M5 9.5V20h14V9.5" />
+        </svg>
+        <span>Trang chủ</span>
+      </a>
+      <a
+        href="#san-pham"
+        class="mobile-tabbar__item"
+        data-mobile-tab="products"
+      >
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <rect x="3" y="3" width="7.5" height="7.5" rx="1.8" />
+          <rect x="13.5" y="3" width="7.5" height="7.5" rx="1.8" />
+          <rect x="3" y="13.5" width="7.5" height="7.5" rx="1.8" />
+          <rect x="13.5" y="13.5" width="7.5" height="7.5" rx="1.8" />
+        </svg>
+        <span>Sản phẩm</span>
+      </a>
+      <button
+        type="button"
+        class="mobile-tabbar__item"
+        data-track-open
+        aria-controls="shop-dialog"
+      >
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M3 7.5 12 3l9 4.5-9 4.5L3 7.5z" />
+          <path d="M3 7.5V16.5L12 21l9-4.5V7.5" />
+          <path d="M12 12v9" />
+        </svg>
+        <span>Theo dõi</span>
+      </button>
+      <button
+        type="button"
+        class="mobile-tabbar__item"
+        data-contact-toggle
+        aria-expanded="false"
+        aria-controls="contact-fab-menu"
+      >
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path
+            d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"
+          />
+        </svg>
+        <span>Liên hệ</span>
+      </button>
+      <button
+        type="button"
+        class="mobile-tabbar__item"
+        data-account-open
+        aria-controls="shop-dialog"
+      >
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <circle cx="12" cy="8" r="4" />
+          <path d="M4.5 20a7.5 7.5 0 0 1 15 0" />
+        </svg>
+        <span>Tài khoản</span>
+      </button>
+    </nav>
 
-  <div id="modal-root" hidden></div>
+    <div
+      class="toast-stack"
+      id="toast-root"
+      aria-live="polite"
+      aria-atomic="true"
+    ></div>
 
-  <!-- Bộ tải: hiện một lần, trong lúc trang dựng xong -->
-  <div class="loader" id="loader" aria-hidden="true">
-    <div class="loader__mark" data-loader-mark></div>
-    <div class="loader__bar"><span class="loader__fill"></span></div>
-    <p class="loader__text">Tiệm Cá Heo✨</p>
-  </div>
+    <div id="modal-root" hidden></div>
+    <dialog
+      id="shop-dialog"
+      class="shop-dialog"
+      aria-labelledby="shop-dialog-title"
+    >
+      <span class="sheet-handle" aria-hidden="true"></span>
+      <div class="shop-dialog__head">
+        <h2 id="shop-dialog-title">Giỏ hàng</h2>
+        <button type="button" data-shop-close aria-label="Đóng">Đóng</button>
+      </div>
+      <p data-shop-message role="alert" aria-live="assertive"></p>
+      <div data-shop-content></div>
+    </dialog>
 
-  <script src="js/products.js"></script>
-  <script src="js/art.js"></script>
-  <script src="js/capability.js"></script>
-  <script src="js/app.js"></script>
+    <!-- Bộ tải: hiện một lần, trong lúc trang dựng xong -->
+    <div class="loader" id="loader" aria-hidden="true">
+      <div class="loader__mark" data-loader-mark></div>
+      <div class="loader__bar"><span class="loader__fill"></span></div>
+      <p class="loader__text">Tiệm Cá Heo✨</p>
+    </div>
 
-  <!-- Three.js chỉ tải khi máy được xếp vào tầng `high` -->
-  <script>
-      (function () {
-        var cap = window.PeachyCap;
-        if (!cap) return;
-        cap.detect();
-
-        if (cap.state.tier !== 'high') return;
-
-        var s = document.createElement('script');
-        s.src = 'https://cdnjs.cloudflare.com/ajax/libs/three.js/0.160.0/three.min.js';
-        s.async = true;
-        s.onload = function () {
-          window.__peachyThreeReady = true;
-          document.dispatchEvent(new CustomEvent('peachy:three'));
-        };
-        s.onerror = function () {
-          // CDN hỏng thì ở lại tầng low, trang vẫn đủ nội dung
-          cap.state.tier = 'low';
-          cap.state.reason += ' · không tải được Three.js';
-          cap.apply();
-        };
-        document.head.appendChild(s);
-      })();
-  </script>
-  <script src="js/three-scene.js"></script>
-
-</body>
-
+    <script src="js/art.js"></script>
+    <script src="js/capability.js"></script>
+    <script src="js/shop.js"></script>
+    <script src="js/app.js"></script>
+  </body>
 </html>

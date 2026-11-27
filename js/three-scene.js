@@ -1,12 +1,12 @@
 // ============================================================
 //  PEACHY POST — CẢNH 3D
 //
-//  Sáu tấm bưu thiếp xếp thành một vòng cung, xoay chậm.
+//  Các tấm bưu thiếp xếp thành một vòng cung, xoay chậm.
 //  Kéo ngang để quay, thả ra thì quay tiếp theo quán tính.
 //  Bấm vào một tấm để mở chi tiết của tấm đó.
 //
-//  Toàn bộ hình trên mặt thiếp vẽ bằng Canvas 2D rồi dán lên
-//  PlaneGeometry — không cần tải file ảnh nào.
+//  Hình vẽ bằng Canvas 2D hoặc ảnh JPG tải về, rồi dán lên
+//  PlaneGeometry.
 //
 //  Chỉ chạy khi capability báo tầng `high` và THREE đã nạp.
 //  Không có THREE / không có WebGL thì thoát êm, trang vẫn đủ.
@@ -25,7 +25,7 @@ window.Peachy3D = (function () {
 
   var state = {
     mounted: false,
-    active: -1
+    active: -1,
   };
 
   // ----------------------------------------------------------
@@ -95,8 +95,22 @@ window.Peachy3D = (function () {
       ctx.fillStyle = RED;
       ctx.beginPath();
       ctx.moveTo(c, size * 0.42);
-      ctx.bezierCurveTo(size * 0.64, size * 0.43, size * 0.64, size * 0.56, c, size * 0.6);
-      ctx.bezierCurveTo(size * 0.36, size * 0.56, size * 0.36, size * 0.43, c, size * 0.42);
+      ctx.bezierCurveTo(
+        size * 0.64,
+        size * 0.43,
+        size * 0.64,
+        size * 0.56,
+        c,
+        size * 0.6,
+      );
+      ctx.bezierCurveTo(
+        size * 0.36,
+        size * 0.56,
+        size * 0.36,
+        size * 0.43,
+        c,
+        size * 0.42,
+      );
       ctx.fill();
       ctx.stroke();
 
@@ -173,14 +187,35 @@ window.Peachy3D = (function () {
 
       // bong bóng + tim
       ctx.fillStyle = '#fffdf5';
-      rounded(ctx, size * 0.24, size * 0.12, size * 0.52, size * 0.26, size * 0.08);
+      rounded(
+        ctx,
+        size * 0.24,
+        size * 0.12,
+        size * 0.52,
+        size * 0.26,
+        size * 0.08,
+      );
       ctx.fill();
       ctx.stroke();
       ctx.fillStyle = RED;
       ctx.beginPath();
       ctx.moveTo(c, size * 0.3);
-      ctx.bezierCurveTo(size * 0.42, size * 0.2, size * 0.52, size * 0.26, c, size * 0.22);
-      ctx.bezierCurveTo(size * 0.48, size * 0.26, size * 0.58, size * 0.2, c, size * 0.3);
+      ctx.bezierCurveTo(
+        size * 0.42,
+        size * 0.2,
+        size * 0.52,
+        size * 0.26,
+        c,
+        size * 0.22,
+      );
+      ctx.bezierCurveTo(
+        size * 0.48,
+        size * 0.26,
+        size * 0.58,
+        size * 0.2,
+        c,
+        size * 0.3,
+      );
       ctx.fill();
     } else if (kind === 3) {
       // bình hoa
@@ -189,19 +224,33 @@ window.Peachy3D = (function () {
       [0.42, 0.5, 0.58].forEach(function (k, i) {
         ctx.beginPath();
         ctx.moveTo(size * (0.4 + i * 0.1), size * 0.6);
-        ctx.quadraticCurveTo(size * k, size * 0.42, size * (0.34 + i * 0.16), size * 0.26);
+        ctx.quadraticCurveTo(
+          size * k,
+          size * 0.42,
+          size * (0.34 + i * 0.16),
+          size * 0.26,
+        );
         ctx.stroke();
       });
       ctx.strokeStyle = INK;
       ctx.lineWidth = size * 0.022;
 
-      [[0.32, 0.24, DEEP], [0.5, 0.18, '#fffdf5'], [0.68, 0.24, RED]].forEach(function (f) {
+      [
+        [0.32, 0.24, DEEP],
+        [0.5, 0.18, '#fffdf5'],
+        [0.68, 0.24, RED],
+      ].forEach(function (f) {
         ctx.fillStyle = f[2];
         for (var a = 0; a < 5; a++) {
           var ang = (a / 5) * Math.PI * 2;
           ctx.beginPath();
-          ctx.arc(size * f[0] + Math.cos(ang) * size * 0.055,
-            size * f[1] + Math.sin(ang) * size * 0.055, size * 0.045, 0, Math.PI * 2);
+          ctx.arc(
+            size * f[0] + Math.cos(ang) * size * 0.055,
+            size * f[1] + Math.sin(ang) * size * 0.055,
+            size * 0.045,
+            0,
+            Math.PI * 2,
+          );
           ctx.fill();
           ctx.stroke();
         }
@@ -273,15 +322,29 @@ window.Peachy3D = (function () {
       ctx.fillStyle = RED;
       ctx.beginPath();
       ctx.moveTo(c, c + size * 0.34);
-      ctx.bezierCurveTo(c - size * 0.19, c + size * 0.19, c - size * 0.15, c + size * 0.07, c, c + size * 0.14);
-      ctx.bezierCurveTo(c + size * 0.15, c + size * 0.07, c + size * 0.19, c + size * 0.19, c, c + size * 0.34);
+      ctx.bezierCurveTo(
+        c - size * 0.19,
+        c + size * 0.19,
+        c - size * 0.15,
+        c + size * 0.07,
+        c,
+        c + size * 0.14,
+      );
+      ctx.bezierCurveTo(
+        c + size * 0.15,
+        c + size * 0.07,
+        c + size * 0.19,
+        c + size * 0.19,
+        c,
+        c + size * 0.34,
+      );
       ctx.fill();
       ctx.stroke();
     }
   }
 
   // Vẽ cả tấm thiếp: nền giấy, viền, hình, giá
-  function cardTexture(product, index, onImageReady) {
+  function cardTexture(product, onImageReady) {
     var W = 512;
     var H = 716;
     var cv = document.createElement('canvas');
@@ -302,10 +365,15 @@ window.Peachy3D = (function () {
     var imageMap = {
       xmasCouple: 'img/thiep-cap-doi-noel.jpg',
       xmasDog: 'img/thiep-cun-hop-qua.jpg',
-      xmasCheers: 'img/thiep-anh-em-cot-cheo.jpg'
+      xmasCheers: 'img/thiep-anh-em-cot-cheo.jpg',
     };
 
-    if (imageMap[product.art]) {
+    var imageSource =
+      typeof product.imageUrl === 'string' &&
+      /^\/media\/[a-f0-9-]{36}\.webp$/.test(product.imageUrl)
+        ? product.imageUrl
+        : imageMap[product.art];
+    if (imageSource) {
       var img = new Image();
       img.onload = function () {
         ctx.save();
@@ -313,33 +381,38 @@ window.Peachy3D = (function () {
         ctx.clip();
         ctx.drawImage(img, pad, 52, size, size);
         ctx.restore();
-        if (typeof onImageReady === 'function') {
-          onImageReady();
-        }
+        if (typeof onImageReady === 'function') onImageReady();
       };
-      img.src = imageMap[product.art];
-      var tmp = document.createElement('canvas');
-      tmp.width = size;
-      tmp.height = size;
-      drawArt(tmp.getContext('2d'), size, index % 6);
-      ctx.drawImage(tmp, pad, 52);
+      img.src = imageSource;
     } else {
-      var tmp = document.createElement('canvas');
-      tmp.width = size;
-      tmp.height = size;
-      drawArt(tmp.getContext('2d'), size, index % 6);
-      ctx.drawImage(tmp, pad, 52);
+      var kinds = {
+        strawberryCake: 0,
+        readingCat: 1,
+        blueCat: 2,
+        flowerJug: 3,
+        sleepySun: 4,
+        loveFrog: 5,
+      };
+      if (Object.hasOwn(kinds, product.art)) {
+        var tmp = document.createElement('canvas');
+        tmp.width = size;
+        tmp.height = size;
+        drawArt(tmp.getContext('2d'), size, kinds[product.art]);
+        ctx.drawImage(tmp, pad, 52);
+      }
     }
 
     ctx.fillStyle = INK;
-    ctx.font = 'normal 26px "DFVN Hogfish", system-ui, "Segoe UI", Arial, sans-serif';
+    ctx.font =
+      'normal 26px "DFVN Hogfish", system-ui, "Segoe UI", Arial, sans-serif';
     ctx.textAlign = 'left';
     var displayName = product.nameVi;
     if (displayName.length > 17) displayName = displayName.slice(0, 15) + '...';
     ctx.fillText(displayName, 32, H - 66);
 
     ctx.fillStyle = '#d92d4c';
-    ctx.font = 'normal 26px "DFVN Hogfish", system-ui, "Segoe UI", Arial, sans-serif';
+    ctx.font =
+      'normal 26px "DFVN Hogfish", system-ui, "Segoe UI", Arial, sans-serif';
     ctx.textAlign = 'right';
     ctx.fillText(product.price, W - 32, H - 66);
 
@@ -366,9 +439,9 @@ window.Peachy3D = (function () {
       renderer = new THREE.WebGLRenderer({
         antialias: true,
         alpha: true,
-        powerPreference: 'high-performance'
+        powerPreference: 'high-performance',
       });
-    } catch (e) {
+    } catch {
       return false;
     }
     if (!renderer.getContext()) return false;
@@ -401,7 +474,7 @@ window.Peachy3D = (function () {
 
     products.forEach(function (product, i) {
       var tex;
-      var cv = cardTexture(product, i, function () {
+      var cv = cardTexture(product, function () {
         if (tex) tex.needsUpdate = true;
       });
       tex = new THREE.CanvasTexture(cv);
@@ -412,19 +485,26 @@ window.Peachy3D = (function () {
         map: tex,
         roughness: 0.82,
         metalness: 0.0,
-        side: THREE.FrontSide
+        side: THREE.FrontSide,
       });
 
-      var mesh = new THREE.Mesh(new THREE.PlaneGeometry(CARD_W, CARD_H, 1, 1), mat);
+      var mesh = new THREE.Mesh(
+        new THREE.PlaneGeometry(CARD_W, CARD_H, 1, 1),
+        mat,
+      );
       var angle = (i / count) * Math.PI * 2;
-      mesh.position.set(Math.sin(angle) * RADIUS, 0.22, Math.cos(angle) * RADIUS);
+      mesh.position.set(
+        Math.sin(angle) * RADIUS,
+        0.22,
+        Math.cos(angle) * RADIUS,
+      );
 
       // quay mặt RA NGOÀI (nhìn ra xa tâm): tấm gần người xem
       // mới hướng mặt về phía camera, không bị cull
       mesh.lookAt(
         Math.sin(angle) * RADIUS * 2,
         0.45,
-        Math.cos(angle) * RADIUS * 2
+        Math.cos(angle) * RADIUS * 2,
       );
       mesh.userData.index = i;
       mesh.userData.product = product;
@@ -457,7 +537,11 @@ window.Peachy3D = (function () {
 
     function pick() {
       raycaster.setFromCamera(pointer, camera);
-      var hits = raycaster.intersectObjects(cards.map(function (c) { return c.mesh; }));
+      var hits = raycaster.intersectObjects(
+        cards.map(function (c) {
+          return c.mesh;
+        }),
+      );
       return hits.length ? hits[0].object : null;
     }
 
@@ -466,7 +550,8 @@ window.Peachy3D = (function () {
       moved = 0;
       lastX = event.clientX;
       velocity = 0;
-      renderer.domElement.setPointerCapture && renderer.domElement.setPointerCapture(event.pointerId);
+      if (renderer.domElement.setPointerCapture)
+        renderer.domElement.setPointerCapture(event.pointerId);
     }
 
     function onMove(event) {
@@ -506,7 +591,7 @@ window.Peachy3D = (function () {
     dom.style.cursor = 'grab';
     dom.style.touchAction = 'pan-y';
 
-    // WebGL context mất (driver reset, GPU đổi) thì trả lại sáu thẻ
+    // WebGL context mất (driver reset, GPU đổi) thì trả lại các thẻ
     // phẳng ngay, không để người xem nhìn một ô trống
     dom.addEventListener('webglcontextlost', function (e) {
       e.preventDefault();
@@ -521,8 +606,10 @@ window.Peachy3D = (function () {
     // tương tác: grab khi chờ, grabbing khi đang kéo, pointer khi trỏ
     // trúng một tấm. Thêm aria-label trên canvas để đọc được.
     dom.setAttribute('role', 'img');
-    dom.setAttribute('aria-label',
-      'Sáu mẫu bưu thiếp xếp thành vòng. Kéo ngang để quay, bấm một tấm để xem chi tiết.');
+    dom.setAttribute(
+      'aria-label',
+      'Bộ sưu tập bưu thiếp xếp thành vòng. Kéo ngang để quay, bấm một tấm để xem chi tiết.',
+    );
 
     dom.addEventListener('pointerdown', onDown);
     dom.addEventListener('pointermove', onMove);
@@ -536,9 +623,8 @@ window.Peachy3D = (function () {
 
     // ---- vẽ ----
     var raf = 0;
-    var last = performance.now();
     var frames = 0;
-    var fpsStart = last;
+    var fpsStart = performance.now();
     var slowStreak = 0;
     // kích thước cuối cùng đã áp; sàn nằm trong flex column nên
     // chiều cao thật chỉ có sau khi layout xong, và còn đổi khi
@@ -561,9 +647,6 @@ window.Peachy3D = (function () {
 
     function loop(now) {
       raf = requestAnimationFrame(loop);
-      var dt = Math.min(0.05, (now - last) / 1000);
-      last = now;
-
       fit();
 
       // quán tính
@@ -576,7 +659,7 @@ window.Peachy3D = (function () {
       // tấm đang trỏ vào thì nhích lên và nghiêng về phía người xem
       cards.forEach(function (c, i) {
         var target = i === hovered ? 1 : 0;
-        c.mesh.position.y += ((target * MAX_TILT) - c.mesh.position.y) * 0.14;
+        c.mesh.position.y += (target * MAX_TILT - c.mesh.position.y) * 0.14;
         var s = 1 + target * 0.05;
         c.mesh.scale.x += (s - c.mesh.scale.x) * 0.14;
         c.mesh.scale.y += (s - c.mesh.scale.y) * 0.14;
@@ -584,7 +667,7 @@ window.Peachy3D = (function () {
 
       renderer.render(scene, camera);
 
-      // khung đầu vẽ xong thì mới ẩn sáu thẻ phẳng bên dưới.
+      // khung đầu vẽ xong thì mới ẩn các thẻ phẳng bên dưới.
       // Nếu shader/WebGL hỏng, khung này không bao giờ chạy và lớp
       // phẳng vẫn nguyên — đó là ảnh dự phòng.
       if (!painted && renderer.info.render.triangles > 0) {
@@ -598,13 +681,17 @@ window.Peachy3D = (function () {
         var fps = Math.round((frames * 1000) / (now - fpsStart));
         frames = 0;
         fpsStart = now;
-        if (fps < 32) slowStreak++; else slowStreak = 0;
+        if (fps < 32) slowStreak++;
+        else slowStreak = 0;
         if (slowStreak >= 3 && window.PeachyCap) {
           dispose();
           window.PeachyCap.state.tier = 'low';
-          window.PeachyCap.state.reason += ' · 3D chạy ' + fps + 'fps nên hạ xuống';
+          window.PeachyCap.state.reason +=
+            ' · 3D chạy ' + fps + 'fps nên hạ xuống';
           window.PeachyCap.apply();
-          document.dispatchEvent(new CustomEvent('peachy:tier', { detail: 'low' }));
+          document.dispatchEvent(
+            new CustomEvent('peachy:tier', { detail: 'low' }),
+          );
         }
       }
     }

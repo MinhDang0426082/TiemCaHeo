@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>Đăng nhập quản trị — Tiệm Cá Heo</title>
+    <link rel="stylesheet" href="/css/styles.css" />
+    <link rel="stylesheet" href="/admin/admin.css" />
+  </head>
+  <body class="admin-page admin-login-page">
+    <main class="admin-panel admin-login-panel">
+      <div class="admin-login-brand">
+        <a
+          class="admin-login-logo-link"
+          href="/"
+          aria-label="Về trang chủ Tiệm Cá Heo"
+        >
+          <img
+            class="admin-login-logo"
+            src="/img/logo-tiem-ca-heo.png"
+            alt="Logo Tiệm Cá Heo"
+            width="88"
+            height="88"
+          />
+        </a>
+        <p class="admin-login-kicker">TIỆM CÁ HEO ✨</p>
+        <h1>Đăng nhập quản trị</h1>
+        <p class="admin-login-subtitle">
+          Quản lý sản phẩm, đơn hàng &amp; giao diện cửa hàng
+        </p>
+      </div>
+      <form id="login-form" class="admin-login-form">
+        <div class="admin-login-field">
+          <label for="email">Email quản trị</label>
+          <input
+            id="email"
+            name="email"
+            type="email"
+            autocomplete="username"
+            placeholder="admin@tiemcaheo.vn"
+            required
+          />
+        </div>
+        <div class="admin-login-field">
+          <label for="password">Mật khẩu</label>
+          <div class="password-input-wrap">
+            <input
+              id="password"
+              name="password"
+              type="password"
+              autocomplete="current-password"
+              placeholder="Nhập mật khẩu quản trị"
+              required
+            />
+            <button
+              id="toggle-password"
+              type="button"
+              class="password-toggle-btn"
+              aria-label="Hiện mật khẩu"
+              aria-pressed="false"
+            >
+              <svg
+                class="icon-eye"
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z" />
+                <circle cx="12" cy="12" r="3" />
+              </svg>
+              <svg
+                class="icon-eye-off"
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+                hidden
+              >
+                <path d="M9.88 9.88a3 3 0 1 0 4.24 4.24" />
+                <path
+                  d="M10.73 5.08A10.43 10.43 0 0 1 12 5c6.5 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68"
+                />
+                <path
+                  d="M6.61 6.61A13.53 13.53 0 0 0 2 12s3.5 7 10 7a9.74 9.74 0 0 0 5.39-1.61"
+                />
+                <line x1="2" y1="2" x2="22" y2="22" />
+              </svg>
+            </button>
+          </div>
+        </div>
+        <p id="message" role="alert" aria-live="polite"></p>
+        <button class="btn btn--primary admin-login-submit" type="submit">
+          Đăng nhập
+        </button>
+        <a class="admin-login-back" href="/">← Quay lại trang cửa hàng</a>
+      </form>
+    </main>
+    <script src="/admin/login.js"></script>
+  </body>
+</html>

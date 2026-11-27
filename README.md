@@ -1,117 +1,100 @@
 # Tiệm Cá Heo✨ — hướng dẫn sửa web
 
+## Backend và CMS
+
+Trang chủ tải danh mục đã xuất bản từ `GET /api/products`. Chín sản phẩm gốc từ
+`js/products.js` chỉ được nhập vào SQLite một lần khi danh mục trống; từ đó
+quản lý tại `/admin/` (thêm/sửa/ẩn/xóa, tải một ảnh chính, chọn danh mục).
+DB đã có sản phẩm không bị seed lại. Khách có thể thêm vào giỏ trước khi đăng
+nhập; phải đăng nhập để gửi đơn. Đơn chờ tiệm xác nhận hàng và phí giao;
+**chưa có thanh toán online, quản lý tồn kho hoặc phí giao tự động**. Không
+dùng dữ liệu hoặc mật khẩu thật khi chưa triển khai HTTPS và sao lưu.
+
+Cần Node.js hỗ trợ `--env-file` (Node 22+). Sao chép `.env.example` thành
+`.env` ở thư mục gốc, điền thông tin thật chỉ trong `.env`; không commit tệp này:
+
+```dotenv
+APP_ORIGIN=http://localhost:3000
+PORT=3000
+HOST=127.0.0.1
+DB_PATH=data/store.sqlite
+MEDIA_DIR=data/media
+ADMIN_EMAIL=owner@example.invalid
+ADMIN_PASSWORD=<mật-khẩu-mạnh-tự-đặt-tối-thiểu-12-ký-tự>
+```
+
+`APP_ORIGIN` phải khớp chính xác URL trình duyệt (gồm cổng); HTTP chỉ dùng
+ở localhost. Khi triển khai, đặt `APP_ORIGIN` thành URL HTTPS; TLS kết thúc tại
+reverse proxy, giữ `HOST=127.0.0.1` nếu proxy cùng máy. Đặt email/mật khẩu admin
+thật **chỉ trong `.env`**. Chạy `npm ci`, `npm run admin:init` một lần để tạo
+admin đầu tiên, sau đó **xóa `ADMIN_PASSWORD` khỏi `.env`**. Chạy `npm start`,
+mở `/admin/login`. Khởi tạo admin lần hai sẽ bị từ chối; không đặt quyền admin
+qua API đăng ký. Sao lưu đồng thời `data/store.sqlite` (bằng SQLite backup API
+khi máy chủ đang chạy) và `data/media/`; không copy riêng file SQLite đang mở.
+
+Upload nhận JPEG/PNG/WebP, tối đa 10 MB, chuẩn hóa thành WebP 800×800. MP4
+chưa được nhận vì chưa có bước xác thực/xử lý video an toàn. Mỗi sản phẩm
+có một ảnh chính; gallery nhiều ảnh chưa được hỗ trợ. Nếu upload thành công
+nhưng lưu sản phẩm lỗi, giao diện thử xóa ảnh vừa tải; nếu dọn ảnh cũng lỗi,
+thông báo sẽ yêu cầu kiểm tra trước khi thử lại. Ảnh cũ không bị xóa khi đổi ảnh.
+
 ## 1. Các file và việc của từng file
 
 | File                | Sửa khi nào                                               |
 | ------------------- | --------------------------------------------------------- |
-| `js/products.js`    | **Thêm/bớt/sửa sản phẩm.** Đây là file bạn mở nhiều nhất. |
+| `/admin/`           | Thêm/sửa/ẩn/xóa sản phẩm, tải ảnh và quản lý đơn.          |
+| `js/products.js`    | Dữ liệu gốc chỉ dùng khi seed lần đầu trên DB trống.       |
 | `js/art.js`         | Đổi hình vẽ của bưu thiếp                                 |
 | `index.html`        | Đổi tên shop, chữ trên trang, câu hỏi thường gặp          |
 | `css/styles.css`    | Đổi màu, cỡ chữ, khoảng cách                              |
 | `js/app.js`         | Cách dựng trang (thẻ, modal, tải). Ít khi cần sửa.        |
 | `js/capability.js`  | Cách đo máy yếu/mạnh                                      |
-| `js/three-scene.js` | Cảnh 3D                                                   |
+| `js/shop.js`        | Tìm kiếm, lọc danh mục, giỏ hàng, tài khoản và gửi đơn.    |
 | `favicon.svg`       | Icon trên tab trình duyệt                                 |
 | `img/`              | Chứa ảnh chụp thật / mockup sản phẩm (JPG, PNG, WebP)      |
 | `fonts/`            | Chứa font chữ tùy chỉnh (DFVN Hogfish & DFVN LazyFox)      |
 
-Sản phẩm **không** viết trong `index.html`. Trang đọc từ `products.js` rồi
-tự dựng thẻ và modal. Nên thêm một sản phẩm chỉ là thêm một object.
+Sản phẩm **không** viết trong `index.html`. Trang đọc danh mục từ API rồi
+tự dựng thẻ và modal. Quản lý nội dung trong `/admin/`, không sửa mảng seed.
 
 ---
 
 ## 2. Thêm một sản phẩm
 
-Mở `js/products.js`, copy một object có sẵn, dán vào cuối mảng (nhớ dấu phẩy
-giữa các object), rồi sửa nội dung:
+Đăng nhập `/admin/`, chọn **Thêm mới**, điền slug không dấu/không trùng,
+tên, giá VND nguyên dương, mô tả và trạng thái. Chọn hình vẽ có sẵn hoặc tải
+JPEG/PNG/WebP; một sản phẩm có tối đa một ảnh chính. **Lưu sản phẩm** rồi
+chuyển sang **Xuất bản** để hiện trên trang chủ. Nút **Sửa** nạp dữ liệu cũ;
+**Xóa** hỏi xác nhận và không tự xóa tệp ảnh đã tải lên.
 
-```js
-  {
-    id: 'ten-rieng',                     // không dấu, không cách, KHÔNG trùng
-    nameVi: 'Tên tiếng Việt',
-    nameEn: 'Ten tieng Anh',
-    price: '35.000₫',                    // chữ gì cũng được, chỉ để hiển thị
-    taglineVi: 'Một câu ngắn dưới tên.',
-    descVi: 'Mô tả dài. Hiện trong popup khi bấm Xem chi tiết.',
-    descEn: 'Mo ta tieng Anh.',
-    link: '',                            // link mua — xem mục 3
-    art: 'strawberryCake'                // phải khớp một key trong js/art.js
-  }
-```
+**Sau khi thêm, kiểm tra:** chạy các lệnh ở mục 9, rồi mở trang kiểm tra hình,
+modal và bố cục. Không chỉ dựa vào Console.
 
-Tên object mới **phải** có dấu phẩy ở cuối nếu nó không phải cái cuối cùng.
-Thiếu dấu phẩy là trang trắng, không báo lỗi gì.
+### Số lượng sản phẩm
 
-**Sau khi thêm, kiểm tra:** mở trang, bấm F12 → Console. Không có chữ đỏ là
-được.
-
-### Cảnh báo về số lượng
-
-Lưới sản phẩm canh cho **6 tấm**: 3 cột × 2 hàng, section cao 2 màn hình.
-Tao đã thử tận tay, kết quả như sau.
-
-**5–6 tấm:** đẹp, không cần sửa gì.
-
-**7–8 tấm:** phải sửa **3 chỗ** trong `css/styles.css`, thiếu một chỗ là vỡ.
-
-1. Lưới thành 4 cột. Tìm `.grid--cards`, đổi dòng `grid-template-columns`:
-
-```css
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-```
-
-   `minmax(0, 1fr)` là bắt buộc, không phải `repeat(4, 1fr)`. Viết `1fr` trần
-   thì ở màn 1024px cột không co được dưới bề rộng chữ, thẻ tràn ra ngoài màn
-   hình và trang bị cuộn ngang.
-
-2. Trong khối `@media (max-width: 640px)`, thu thẻ nhỏ lại:
-
-```css
-    .card__art { flex: 0 0 64px; padding: var(--s-1); }
-```
-
-3. Vẫn trong khối đó, ẩn câu phụ trên thẻ điện thoại:
-
-```css
-    .card__tagline { display: none; }
-```
-
-   Câu này trùng nội dung với mô tả trong popup chi tiết, nên không mất thông
-   tin. Không ẩn thì 7 tấm cao 2.1 màn hình trên điện thoại, vượt mức 2 màn
-   hình mà trang cho phép.
-
-**9 tấm trở lên:** 3 hàng thẻ. Đừng tăng `--h` lên 3 — luật của trang là mỗi
-mục chỉ cao 1 hoặc 2 màn hình, để cuộn xuống là thấy trọn một mục. Cao 3 màn
-hình thì mục đó bị cắt ngang, nhìn rối.
-Cách đúng: **tách thành hai mục** ("Bưu thiếp" và "Bưu thiếp mùa lễ", mỗi mục
-6 tấm), hoặc giữ 6 tấm và gộp các tấm còn lại.
-
-Hero lấy 6 tấm để bày thành vòng. Nhiều hơn thì vòng tự chia lại đều, nhưng
-mỗi tấm nhỏ đi.
+Nếu DB trống, hệ thống seed tối đa **9 sản phẩm gốc**. Trang hiện 8 sản phẩm
+đầu tiên, nút **Xem thêm** hiện thêm 8; lưới có 4 cột desktop, 2 cột ở màn
+hình vừa và 1 cột khi chiều rộng không quá 520px. Hero dùng ba ảnh tĩnh có sẵn. Kiểm tra
+bố cục ở desktop, 1024px và 400px trước khi đăng.
 
 ---
 
-## 3. Set nút Mua
+## 3. Giỏ hàng và đơn hàng
 
-Nút Mua lấy link từ dòng `link` của **đúng sản phẩm đó**.
+Khách tìm theo tên, chọn Postcard/Lót ly/Stickers/Phụ kiện, bấm **Thêm vào giỏ**
+trên thẻ hoặc popup, rồi mở **Giỏ hàng**. Có thể đổi số lượng hoặc xóa món
+trước khi đăng nhập. Giỏ lưu ID và số lượng trong trình duyệt, không lưu thông
+tin đăng nhập hoặc địa chỉ. Nếu trình duyệt chặn lưu trữ, giỏ chỉ tồn tại đến
+khi tải lại trang.
 
-```js
-    link: '',                                    // nút xám, bấm không được
-    link: 'https://shopee.vn/product/123/456',   // nút đỏ, mở tab mới
-```
+Đăng ký hoặc đăng nhập qua **Tài khoản**. Sau đó nhập họ tên, số điện thoại,
+địa chỉ nhận hàng và ghi chú tùy chọn trong giỏ rồi bấm **Gửi đơn**. Giá được
+kiểm tra lại trước khi gửi; nếu sản phẩm/giá thay đổi, khách cần xem lại giỏ.
+Nếu gửi lỗi, giữ nguyên giỏ để thử lại. Khi thành công, trang hiện mã đơn và
+xóa giỏ. **Tạm tính chỉ gồm tiền hàng**; tiệm xác nhận khả năng cung cấp và phí
+giao sau. Admin xem chi tiết và cập nhật trạng thái trong `/admin/`.
 
-| `link`          | Nút hiển thị                                        |
-| --------------- | --------------------------------------------------- |
-| `''`            | Xám, không bấm được, có dòng giải thích khi trỏ vào |
-| `'https://...'` | Đỏ, mở ra tab mới                                   |
-
-**Link phải có `https://`.** Viết `shopee.vn/...` thiếu scheme thì trình duyệt
-hiểu là đường dẫn nội bộ và sẽ hỏng.
-
-Một tấm chưa có link thì cứ để trống — nút tự tắt, không dẫn tới link chết.
-
-Link được dùng ở **cả hai chỗ**: nút trên thẻ và nút trong popup. Sửa một lần
-là cả hai ăn theo.
+Không có cổng thanh toán, giữ kho, phí giao tự động hoặc lịch sử đơn của khách.
 
 ---
 
@@ -127,8 +110,8 @@ var ART = {
 };
 ```
 
-`art: 'strawberryCake'` trong `products.js` phải khớp đúng tên key này.
-Sai tên thì thẻ đó trống hình, không báo lỗi.
+Chọn mã art tương ứng trong `/admin/`. Nếu dùng ảnh tải lên, ảnh đó ưu tiên
+hiển thị hơn art; khi gỡ ảnh, art hiện lại.
 
 ### Ba cách đổi hình
 
@@ -174,23 +157,11 @@ var ART_YELLOW = "#FFE9A8";
 
 ## 5. Đổi tên shop
 
-Tên "Peachy Post" là tên tạm. Chữ nằm rải trong `index.html` — mở file, dùng
-Ctrl+H thay hết. Các dòng cần sửa:
-
-| Dòng     | Chỗ hiện trên trang                        |
-| -------- | ------------------------------------------ |
-| 8        | Tiêu đề tab trình duyệt                    |
-| 15       | Tiêu đề khi share link lên Facebook/Zalo   |
-| 46       | Logo ở header                              |
-| 100      | Nhãn đọc cho người dùng trình đọc màn hình |
-| 180, 219 | Nhãn của hai khung hình minh hoạ           |
-| 217, 218 | Mục "Về..."                                |
-| 236      | Câu lớn ở footer                           |
-| 251      | Cột trong footer                           |
-| 262      | Dòng bản quyền                             |
-| 274      | Chữ trên màn hình chờ                      |
-
-Đổi logo thì sửa `favicon.svg` và biến `MARK_SVG` trong `js/art.js`.
+Tên đang hiển thị là **Tiệm Cá Heo✨**. Muốn đổi tên, tìm tên này trong
+`index.html` (tiêu đề, header, footer, màn hình chờ) và cập nhật metadata
+`og:title`; đổi logo thì sửa `favicon.svg` và biến `MARK_SVG` trong
+`js/art.js`. Trước khi đăng website, cần tên miền thật để thêm canonical và
+`og:image` tuyệt đối.
 
 ---
 
@@ -231,13 +202,13 @@ Mở `index.html`. Các đoạn hay sửa nhất:
 - **Mục "Trong mỗi phong bì"** — tìm `<ul class="tiles">`.
 - **Footer** — tìm `<footer class="closing">`.
 
-**Quy tắc nên giữ:** nút bấm là động từ + thứ nhận được ("Mua bưu thiếp",
-"Xem chi tiết"). Đừng viết "Tìm hiểu thêm", "Khám phá".
+**Quy tắc nên giữ:** nút bấm nói đúng hành động hiện có ("Xem bưu thiếp",
+"Xem chi tiết", "Thêm vào giỏ").
 
 ### Thông số trong popup
 
-Bốn dòng thông số (khổ A6, giấy, in 4 màu, túi bảo vệ) dùng chung cho MỌI sản
-phẩm, khai báo ở `js/app.js`:
+Trong `/admin/`, nhập mỗi thông số một dòng. Sản phẩm không có thông số
+riêng dùng bốn dòng mặc định trong `js/app.js`:
 
 ```js
 var SPECS = [
@@ -248,23 +219,16 @@ var SPECS = [
 ];
 ```
 
-Sửa ở đây là đổi cho tất cả. Muốn mỗi tấm một thông số riêng thì phải sửa thêm
-code — nhắn tao.
+Sửa `SPECS` chỉ đổi các sản phẩm không có thông số riêng. Muốn đổi một tấm,
+sửa trường **Thông số** của sản phẩm đó trong `/admin/`.
 
 ---
 
 ## 8. Máy yếu / máy mạnh
 
-Trang tự đo máy rồi chọn một trong ba tầng:
-
-| Tầng   | Khi nào                                                            | Người xem thấy                  |
-| ------ | ------------------------------------------------------------------ | ------------------------------- |
-| `high` | Máy đủ khỏe                                                        | Cảnh 3D quay được + animation   |
-| `low`  | ≤2 nhân CPU, ≤2GB RAM, không WebGL, bật tiết kiệm dữ liệu, mạng 2G | Chỉ 6 tấm phẳng + animation nhẹ |
-| `min`  | Người xem bật "giảm chuyển động"                                   | Trang tĩnh                      |
-
-Trang còn **tự đo FPS**: nếu 3D tụt dưới 32fps liên tục 3 giây thì tự gỡ 3D,
-quay về tầng `low`. Không bao giờ tự nâng lên.
+Trang tự chọn mức chuyển động theo khả năng máy và thiết lập giảm chuyển động.
+Hero luôn dùng ba ảnh tĩnh, không tải cảnh 3D. Mức `low` giữ hiệu ứng hiện dần;
+mức `min` bỏ hiệu ứng này.
 
 ### Xem thử từng tầng
 
@@ -273,46 +237,66 @@ Thêm vào cuối địa chỉ trang trên thanh địa chỉ:
 ```
 index.html#tier=low      → xem như máy yếu
 index.html#tier=min      → xem như tắt chuyển động
-index.html#tier=high     → ép chạy 3D
+index.html#tier=high     → xem mức chuyển động cao (không có 3D)
 ```
 
 Cách này chỉ để thử. Người xem bình thường không cần thêm gì.
 
-### Ba điểm cần biết về 3D
-
-1. **Cần mạng.** Three.js tải từ CDN. Mất mạng thì trang tự về tầng `low`,
-   vẫn đủ nội dung, không hỏng.
-2. **Sáu tấm phẳng luôn nằm dưới canvas** làm ảnh dự phòng. WebGL lỗi thì
-   người xem vẫn thấy sản phẩm, không thấy ô trống.
-3. **Tắt hẳn 3D:** sửa `js/capability.js`, đổi `state.tier = 'high'` thành
-   `state.tier = 'low'` trong nhánh cuối cùng của hàm `decide()`.
+Ba mức dùng để điều chỉnh hiệu ứng; hiện không có canvas 3D trên trang chủ.
 
 ---
 
 ## 9. Kiểm tra sau khi sửa
 
-1. Mở `index.html` bằng Chrome.
-2. Bấm `F12` → tab **Console**. Chữ đỏ là lỗi, phải sửa.
-3. Kéo cửa sổ nhỏ lại còn khoảng 400px — trang phải không bị cuộn ngang.
-4. Bấm **Xem chi tiết** một tấm — popup phải mở, bấm `Esc` phải đóng.
-5. Bấm **Mua** — phải mở link đúng của tấm đó ở tab mới.
+1. Chạy `npm run lint`, `npm run format:check`, `npm test`,
+   `npm run test:coverage`, `npm run test:mutation`; đọc kết quả thực tế.
+2. Chạy `npm start`, mở URL trong `APP_ORIGIN` bằng Chrome; kiểm tra Console và danh mục published. Mở file `index.html` trực tiếp không tải được API.
+3. Thử 375, 430, 768, 1024, 1280 và 1440px — trang không bị cuộn ngang.
+4. Bấm **Xem chi tiết** và **Giỏ hàng**; thử `Tab`, `Shift+Tab`, `Esc`,
+   kiểm tra focus và ảnh dự phòng nếu ảnh tải lỗi.
+5. Dùng DB/tài khoản tạm cô lập: lọc, thêm giỏ, đăng nhập, gửi đơn;
+   kiểm tra snapshot và đổi trạng thái trong `/admin/`. Thử gửi lại cùng khóa
+   sau khi mất phản hồi; chỉ được có một đơn.
+
+### Kết quả kiểm chứng ngày 23/11/2026
+
+- `npm run lint`, `npm run format:check`, `npm test` đạt; 32/32 test.
+  `npm run test:coverage` đạt; statements 81,47%, branches 74,87%,
+  functions 87,83%, lines 82,98%. Lần `npm run test:mutation` trước hoàn tất:
+  mutation score 35,14% tổng, 52,56% covered; 298 killed, 269 survived,
+  281 no coverage. Lượt chạy lại đã dừng khi người dùng yêu cầu bàn giao sớm,
+  không có kết quả mới. Đây chưa phải mức kiểm thử nghiệp vụ đạt. `git diff --check`
+  đạt, có cảnh báo chuyển dòng LF/CRLF.
+- Backend thật với DB/tài khoản tạm: catalog có 9 sản phẩm, 3 Postcard;
+  gửi ba món tạm tính 105.000₫, gửi lại cùng khóa trả cùng mã đơn;
+  admin thấy một đơn và chuyển sang `CONFIRMED`.
+- Admin với DB/media tạm: tại 375px, khách vào `/admin/` được chuyển đến
+  `/admin/login`; đăng nhập thành công, thấy 9 sản phẩm và danh sách đơn trống.
+  Server thử và DB/media tạm đã dọn. `/favicon.ico` trả 404; kịch bản tạo sản
+  phẩm bị công cụ trình duyệt treo, chưa xác nhận CRUD, upload hoặc thao tác đơn.
+- Chromium đã kiểm storefront sau sửa CSS tại 375/430/520/521/768/1024/1280/1440px:
+  không tràn ngang, 8 sản phẩm ban đầu; số cột lần lượt 1/1/1/2/2/4/4/4,
+  hero vừa viewport. Trước đó “Xem thêm” hiện sản phẩm thứ 9, lọc Postcard còn 3,
+  tìm không dấu còn 1; giỏ trống mở và Escape đóng được.
+  Kịch bản browser mới dừng do locator tiếng Việt bị lỗi mã hóa trong script thử;
+  chưa xác nhận thêm giỏ/đặt đơn, Tab/Shift+Tab/focus, ảnh dự phòng, CRUD/upload
+  và thao tác đơn admin qua giao diện. Test tự động không thay thế kiểm giao diện.
 
 ### Lỗi hay gặp
 
 | Hiện tượng                  | Nguyên nhân                                                |
 | --------------------------- | ---------------------------------------------------------- |
-| Trang trắng trơn            | Thiếu dấu phẩy giữa hai object trong `products.js`         |
+| Danh mục không tải được      | Máy chủ/API chưa chạy hoặc mất kết nối                      |
 | Một thẻ trống hình          | `art` viết sai tên key trong `art.js`                      |
-| Nút Mua xám                 | Dòng `link` còn để trống                                   |
-| Bấm Mua không mở gì         | Link thiếu `https://`                                      |
+| Không gửi được đơn           | Kiểm tra đăng nhập, địa chỉ và sản phẩm trong giỏ          |
+| Giá thay đổi                | Xem lại giỏ rồi gửi đơn với giá mới                        |
 | Sửa file mà trang không đổi | Chưa lưu file, hoặc trình duyệt còn cache — nhấn `Ctrl+F5` |
 
 ---
 
 ## 10. Hai file quan trọng đừng xóa
 
-- `js/capability.js` — không có nó thì trang không biết máy yếu/mạnh, 3D sẽ
-  chạy trên cả máy yếu và giật.
-- `js/art.js` — không có nó thì không thẻ nào có hình.
+- `js/shop.js` — xử lý giỏ, tài khoản và gửi đơn; giữ thứ tự script trong HTML.
+- `js/art.js` — cung cấp hình vẽ dự phòng cho sản phẩm.
 
 Thư mục `.taste-skill/` và `shots/` chỉ là file tạm lúc dựng trang, xóa được.
