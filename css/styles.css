@@ -2383,7 +2383,7 @@ button {
 
 /* ---------- 19. Nâng cấp Thủ công, Bộ lọc Pill, Trạng thái SP & Tài khoản ---------- */
 
-/* Washi Tape & Subtle 3D Tilt on Hero Shots & About Frame */
+/* Washi Tape on About Frame & Subtle 3D Tilt */
 .about .frame {
   position: relative;
   overflow: visible;
@@ -2399,7 +2399,6 @@ button {
   object-fit: contain;
   border-radius: var(--r-md);
 }
-.hero__shot::before,
 .about .frame::before {
   content: '';
   position: absolute;
@@ -2414,20 +2413,6 @@ button {
   transform: rotate(-7deg);
   pointer-events: none;
   z-index: 2;
-}
-.hero__shot[data-hero-slot='2']::before {
-  left: auto;
-  right: 18px;
-  width: 64px;
-  background: rgba(255, 233, 168, 0.78);
-  transform: rotate(8deg);
-}
-.hero__shot[data-hero-slot='3']::before {
-  left: 50%;
-  width: 62px;
-  margin-left: -31px;
-  background: rgba(168, 203, 232, 0.55);
-  transform: rotate(-3deg);
 }
 .about .frame::before {
   left: 50%;
@@ -2494,18 +2479,6 @@ button {
   box-shadow:
     0 0 0 3px #ffd9e4,
     0 8px 18px rgba(217, 45, 76, 0.14);
-}
-.shop-cat__icon {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 34px;
-  height: 34px;
-  color: var(--ink);
-}
-.shop-cat__icon svg {
-  width: 32px;
-  height: 32px;
 }
 .shop-cat__name {
   font-family: var(--font-display);
@@ -3450,14 +3423,6 @@ button {
     scroll-snap-align: start;
     white-space: nowrap;
   }
-  .shop-cat__icon {
-    width: 18px;
-    height: 18px;
-  }
-  .shop-cat__icon svg {
-    width: 18px;
-    height: 18px;
-  }
   .shop-cat__name {
     font-size: 14px;
   }
@@ -3676,4 +3641,49 @@ button {
       transform: none;
     }
   }
+}
+
+.demo-orders__notice {
+  padding: 10px 12px;
+  border-radius: var(--r-md);
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 13px;
+}
+.demo-orders__statuses {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin: 16px 0;
+}
+.shop-dialog .demo-orders__status {
+  min-height: 44px;
+  padding: 8px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-btn);
+  background: var(--card);
+  color: var(--ink);
+  font-weight: 700;
+}
+.shop-dialog .demo-orders__status[aria-pressed='true'] {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--on-accent);
+}
+.demo-orders__detail {
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  background: var(--card);
+}
+.demo-orders__item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.demo-orders__item img {
+  width: 64px;
+  height: 64px;
+  border-radius: var(--r-md);
+  object-fit: cover;
 }

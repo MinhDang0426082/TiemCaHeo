@@ -255,85 +255,6 @@
     });
     return element;
   }
-  function createCategoryIcon(slug) {
-    var svg = svgNode('svg', {
-      viewBox: '0 0 32 32',
-      fill: 'none',
-      stroke: 'currentColor',
-      'stroke-width': '1.8',
-      'stroke-linecap': 'round',
-      'stroke-linejoin': 'round',
-      'aria-hidden': 'true',
-    });
-    if (slug === 'postcard') {
-      svg.append(
-        svgNode('rect', {
-          x: 3,
-          y: 6,
-          width: 26,
-          height: 20,
-          rx: 4,
-          fill: '#FFF0F5',
-        }),
-        svgNode('path', { d: 'M4 8 L16 17 L28 8' }),
-        svgNode('rect', {
-          x: 20,
-          y: 10,
-          width: 5,
-          height: 5,
-          rx: 1,
-          fill: '#FFE9A8',
-        }),
-      );
-    } else if (slug === 'lot-ly') {
-      svg.append(
-        svgNode('ellipse', {
-          cx: 16,
-          cy: 23,
-          rx: 12,
-          ry: 4.5,
-          fill: '#FFE9A8',
-        }),
-        svgNode('path', {
-          d: 'M9 12 H22 V19 A6.5 5 0 0 1 9 19 Z',
-          fill: '#FFF0F5',
-        }),
-        svgNode('path', { d: 'M22 13.5 H24.5 A2.5 2.5 0 0 1 24.5 18 H22' }),
-        svgNode('path', { d: 'M13 8 Q14 6 13 4' }),
-        svgNode('path', { d: 'M18 8 Q19 6 18 4' }),
-      );
-    } else if (slug === 'stickers') {
-      svg.append(
-        svgNode('path', {
-          d: 'M8 5 H21 L27 11 V23 A4 4 0 0 1 23 27 H8 A4 4 0 0 1 4 23 V9 A4 4 0 0 1 8 5 Z',
-          fill: '#FFD9E4',
-        }),
-        svgNode('path', { d: 'M21 5 V11 H27', fill: '#FFFDFE' }),
-        svgNode('path', {
-          d: 'M15 12 L16.6 15.8 L20.5 16.2 L17.5 18.8 L18.4 22.6 L15 20.5 L11.6 22.6 L12.5 18.8 L9.5 16.2 L13.4 15.8 Z',
-          fill: '#FFE9A8',
-        }),
-      );
-    } else if (slug === 'phu-kien') {
-      svg.append(
-        svgNode('circle', { cx: 16, cy: 10, r: 4, fill: '#FFE9A8' }),
-        svgNode('path', {
-          d: 'M16 14 L8 10 Q6 16 11 18 L16 14 L24 10 Q26 16 21 18 Z',
-          fill: '#FFD9E4',
-        }),
-        svgNode('path', { d: 'M14 16 L11 26' }),
-        svgNode('path', { d: 'M18 16 L21 26' }),
-      );
-    } else {
-      svg.append(
-        svgNode('path', {
-          d: 'M16 4 L19 13 L28 16 L19 19 L16 28 L13 19 L4 16 L13 13 Z',
-          fill: '#FFE9A8',
-        }),
-      );
-    }
-    return svg;
-  }
   function countForCategory(slug) {
     if (!slug) return products.length;
     return products.filter(function (product) {
@@ -342,15 +263,11 @@
   }
   function decorateCategoryButton(btn, name, slug) {
     btn.classList.add('shop-cat-card');
-    var iconWrap = node('span');
-    iconWrap.className = 'shop-cat__icon';
-    iconWrap.setAttribute('aria-hidden', 'true');
-    iconWrap.appendChild(createCategoryIcon(slug));
     var labelSpan = node('span', name);
     labelSpan.className = 'shop-cat__name';
     var countSpan = node('span', countForCategory(slug) + ' mẫu');
     countSpan.className = 'shop-cat__count';
-    btn.replaceChildren(iconWrap, labelSpan, countSpan);
+    btn.replaceChildren(labelSpan, countSpan);
   }
   function updateCategoryCounts() {
     if (!categoriesContainer) return;
@@ -361,7 +278,7 @@
         var nameNode = btn.querySelector('.shop-cat__name');
         var label = nameNode ? nameNode.textContent : btn.textContent.trim();
         var countNode = btn.querySelector('.shop-cat__count');
-        if (!btn.querySelector('.shop-cat__icon')) {
+        if (!nameNode || !countNode) {
           decorateCategoryButton(btn, label || slug, slug);
         } else if (countNode) {
           countNode.textContent = countForCategory(slug) + ' mẫu';
@@ -1186,6 +1103,78 @@
       );
     }
   }
+  function renderMobileDemoTrack() {
+    // ponytail: Static GitHub Pages only; use the existing API lookup on hosted backends.
+    var samples = [
+      [
+        'Đã xác nhận',
+        'TCH-DEMO-001',
+        'Thiệp Cặp Đôi Giáng Sinh',
+        1,
+        'img/thiep-cap-doi-noel.jpg',
+      ],
+      [
+        'Chuẩn bị hàng',
+        'TCH-DEMO-002',
+        'Thiệp Cún Giáng Sinh An Lành',
+        2,
+        'img/thiep-cun-hop-qua.jpg',
+      ],
+      [
+        'Đang giao',
+        'TCH-DEMO-003',
+        'Thiệp Cụng Ly Giáng Sinh',
+        1,
+        'img/thiep-anh-em-cot-cheo.jpg',
+      ],
+      [
+        'Đã giao',
+        'TCH-DEMO-004',
+        'Thiệp Cặp Đôi Giáng Sinh',
+        3,
+        'img/thiep-cap-doi-noel.jpg',
+      ],
+    ];
+    title.textContent = 'Theo dõi đơn hàng';
+    var notice = node(
+      'p',
+      'Đơn hàng mẫu · Chỉ để xem giao diện, không phải thông tin đơn hàng thật.',
+    );
+    notice.className = 'demo-orders__notice';
+    var statuses = node('div');
+    statuses.className = 'demo-orders__statuses';
+    statuses.setAttribute('aria-label', 'Chọn trạng thái đơn hàng mẫu');
+    var detail = node('div');
+    detail.className = 'demo-orders__detail';
+    detail.setAttribute('aria-live', 'polite');
+    samples.forEach(function (sample, index) {
+      var tab = button(
+        sample[0],
+        function () {
+          statuses.querySelectorAll('button').forEach(function (item) {
+            item.setAttribute('aria-pressed', String(item === tab));
+          });
+          var heading = node('strong', sample[0]);
+          var code = node('p', 'Mã đơn mẫu: ' + sample[1]);
+          var item = node('div');
+          item.className = 'demo-orders__item';
+          var image = node('img');
+          image.src = sample[4];
+          image.alt = sample[2];
+          image.width = 64;
+          image.height = 64;
+          var info = node('span', sample[2] + ' · SL: ' + sample[3]);
+          item.append(image, info);
+          detail.replaceChildren(heading, code, item);
+        },
+        'demo-orders__status',
+      );
+      tab.setAttribute('aria-pressed', String(index === 0));
+      statuses.appendChild(tab);
+    });
+    content.replaceChildren(notice, statuses, detail);
+    statuses.firstElementChild.click();
+  }
   function renderAccount() {
     var renderToken = ++accountRenderToken;
     title.textContent = 'Tài khoản';
@@ -1406,6 +1395,19 @@
       show('track');
     });
   });
+  document
+    .querySelectorAll('[data-mobile-orders-open]')
+    .forEach(function (item) {
+      item.addEventListener('click', function () {
+        if (window.location.hostname.endsWith('.github.io')) {
+          message.textContent = '';
+          renderMobileDemoTrack();
+          if (!dialog.open) dialog.showModal();
+        } else {
+          show('track');
+        }
+      });
+    });
   document
     .querySelector('[data-shop-close]')
     .addEventListener('click', function () {

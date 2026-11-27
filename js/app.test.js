@@ -21,12 +21,17 @@ const product = (id, name, category = 'postcard') => ({
   art: '',
 });
 
-function page(products, fetchProducts = products, respond) {
-  const window = new Window({ url: 'https://example.test/' });
+function page(
+  products,
+  fetchProducts = products,
+  respond,
+  url = 'https://example.test/',
+) {
+  const window = new Window({ url });
   window.document.body.innerHTML = `<input id="shop-search"><select id="shop-category"><option value=""></option><option value="postcard"></option><option value="stickers"></option></select>
     <button data-shop-category="postcard"></button><button data-shop-category="stickers"></button>
     <form data-shop-filters></form><button data-shop-clear></button><p data-shop-status></p><div data-grid></div><button data-shop-more></button>
-    <button data-cart-open></button><button data-account-open></button><span data-cart-count></span>
+    <button data-cart-open></button><button data-account-open></button><button data-mobile-orders-open></button><span data-cart-count></span>
     <dialog id="shop-dialog"><h2 id="shop-dialog-title"></h2><button data-shop-close></button><p data-shop-message></p><div data-shop-content></div></dialog>
     <div id="modal-root" hidden></div>`;
   window.PeachyCap = { state: { tier: 'min' } };
@@ -69,6 +74,40 @@ function page(products, fetchProducts = products, respond) {
 }
 
 describe('cửa hàng', () => {
+  it('tab đơn hàng GitHub Pages chọn được bốn trạng thái mẫu, không gọi API tra cứu', async () => {
+    const { window, fetch } = page(
+      [],
+      [],
+      undefined,
+      'https://tiem.github.io/peachy/',
+    );
+    const document = window.document;
+    document.querySelector('[data-mobile-orders-open]').click();
+    expect(document.querySelector('#shop-dialog-title').textContent).toBe(
+      'Theo dõi đơn hàng',
+    );
+    const statuses = [...document.querySelectorAll('.demo-orders__status')];
+    expect(statuses.map((item) => item.textContent)).toEqual([
+      'Đã xác nhận',
+      'Chuẩn bị hàng',
+      'Đang giao',
+      'Đã giao',
+    ]);
+    statuses.forEach((status, index) => {
+      status.click();
+      expect(status.getAttribute('aria-pressed')).toBe('true');
+      expect(
+        document.querySelector('.demo-orders__detail').textContent,
+      ).toContain(`TCH-DEMO-00${index + 1}`);
+      expect(
+        document.querySelector('.demo-orders__item img').getAttribute('src'),
+      ).toMatch(/^img\//);
+    });
+    expect(fetch).not.toHaveBeenCalledWith(
+      '/api/orders/lookup',
+      expect.anything(),
+    );
+  });
   it('hiện tám sản phẩm, lọc không dấu, xem thêm và xóa bộ lọc', async () => {
     const products = Array.from({ length: 9 }, (_, i) =>
       product(
