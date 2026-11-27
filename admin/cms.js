@@ -231,7 +231,6 @@
       name,
     }));
     renderCategories();
-    return;
   }
 
   // Quản lý 3 ảnh nổi bật Hero
@@ -372,10 +371,11 @@
     categoryList.textContent = 'Không tải được danh mục.';
     if (categoryMessage) categoryMessage.textContent = error.message;
   });
-  loadHero().catch((error) => {
-    heroStage.textContent = 'Không tải được ảnh Hero.';
-    if (heroMessage) heroMessage.textContent = error.message;
-  });
+  if (!demo)
+    loadHero().catch((error) => {
+      heroStage.textContent = 'Không tải được ảnh Hero.';
+      if (heroMessage) heroMessage.textContent = error.message;
+    });
 
   // Điều hướng 5 Tab độc lập (Sidebar, Mobile Tabs & Cài đặt cửa hàng)
   const mainSections = document.querySelector('#admin-main-sections');
@@ -477,11 +477,11 @@
     if (topbarFilters) topbarFilters.hidden = activeKey !== 'products';
     if (pageTitle) pageTitle.textContent = tabTitles[activeKey];
 
-    if (activeKey === 'settings') {
+    if (!demo && activeKey === 'settings') {
       loadSettings().catch((error) => {
         if (settingsMessage) settingsMessage.textContent = error.message;
       });
-    } else if (activeKey === 'orders') {
+    } else if (!demo && activeKey === 'orders') {
       document.dispatchEvent(new CustomEvent('admin:orders-activated'));
     }
 
@@ -500,6 +500,11 @@
   document.addEventListener('admin:open-tab', (event) => {
     if (event.detail) setActiveNav(event.detail);
   });
+
+  if (demo) {
+    setActiveNav('products', { scroll: false });
+    return;
+  }
 
   function syncThemePreview() {
     if (!settingsForm) return;

@@ -47,8 +47,20 @@ describe('quản trị danh mục', () => {
           context,
         );
       }
-      expect(document.querySelector('input[type=password]')).toBeNull();
+      expect(document.querySelector('input[type=password]').disabled).toBe(
+        true,
+      );
       if (page === 'index.html') {
+        for (const key of [
+          'categories',
+          'hero',
+          'orders',
+          'settings',
+          'products',
+        ]) {
+          document.querySelector(`[data-admin-nav="${key}"]`).click();
+          expect(document.querySelector(`#${key}-section`).hidden).toBe(false);
+        }
         expect(document.querySelector('#category-list').textContent).toContain(
           'Postcard',
         );
