@@ -398,7 +398,7 @@
     orders: ordersSection,
   };
   const tabTitles = {
-    products: 'Quản trị sản phẩm',
+    products: 'Quản lí shop',
     categories: 'Quản lý danh mục',
     hero: 'Ảnh nổi bật trang chủ',
     orders: 'Quản lý & Xác nhận đơn hàng',
