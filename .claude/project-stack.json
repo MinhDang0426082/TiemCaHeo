@@ -1,0 +1,8 @@
+{
+  "detected": "2026-11-20",
+  "stacks": ["javascript"],
+  "frameworks": [],
+  "packageManager": "npm",
+  "hasDocker": false,
+  "indicators": { "package.json": true, "index.html": true, "js/": true }
+}

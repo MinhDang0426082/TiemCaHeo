@@ -1,0 +1,11 @@
+{
+  "codegraph": { "install_declined": true },
+  "repowise": { "install_declined": true },
+  "graphify": { "install_declined": true },
+  "last_run": {
+    "stack": ["javascript"],
+    "all_slots_bound": true,
+    "capability_tools_resolved": true,
+    "checked_at": "2026-11-20T15:23:31Z"
+  }
+}
