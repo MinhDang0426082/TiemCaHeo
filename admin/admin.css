@@ -929,6 +929,42 @@
     display: none;
   }
 }
+@media (max-width: 1023px) {
+  .admin-workspace:has(#categories-section:not([hidden])) > .admin-hint {
+    display: none;
+  }
+  #categories-section .admin-list-heading h2 {
+    margin: 0;
+  }
+  #category-list .admin-category-row {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+  }
+  #category-list strong,
+  #category-list .admin-category-actions button,
+  #category-add-toggle {
+    padding: 6px 10px;
+    border: 0;
+    border-radius: 6px;
+    background: #24834f;
+    color: white;
+    font: inherit;
+  }
+  #category-list strong {
+    min-width: 6ch;
+  }
+  #category-list input:not([hidden]) {
+    width: min(12ch, 100%);
+  }
+  #categories-section #category-add-toggle {
+    font-size: 0.875rem;
+  }
+}
 .admin-category-list {
   display: grid;
   gap: 10px;
